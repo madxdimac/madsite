@@ -1,0 +1,9 @@
+---
+import { BaseLayout, PageHeader } from '../theme';
+import { url } from '../lib/url';
+---
+<BaseLayout title="Not found">
+  <PageHeader eyebrow="404" title="Nothing here." lede="That page doesn't exist, or it moved.">
+    <div class="cta"><a class="btn pri" href={url('/')}>Back home</a></div>
+  </PageHeader>
+</BaseLayout>

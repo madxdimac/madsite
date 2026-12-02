@@ -1,0 +1,44 @@
+/* Dracula design tokens — reference for src/styles/tokens.css. The .mock-nav/.page rules are mockup-only. */
+:root {
+  --bg: #282a36;
+  --bg-dark: #21222c;
+  --bg-darker: #191a21;
+  --current: #44475a;
+  --fg: #f8f8f2;
+  --comment: #6272a4;
+  --cyan: #8be9fd;
+  --green: #50fa7b;
+  --orange: #ffb86c;
+  --pink: #ff79c6;
+  --purple: #bd93f9;
+  --red: #ff5555;
+  --yellow: #f1fa8c;
+
+  /* Section accents */
+  --sec-pro: var(--purple);
+  --sec-personal: var(--pink);
+  --sec-games: var(--green);
+
+  --mono: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+  --sans: "Inter", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg-darker); color: var(--fg); }
+a { color: var(--cyan); }
+::selection { background: var(--current); }
+
+/* Mockup-only page switcher (not part of the real site) */
+.mock-nav {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; gap: 6px; flex-wrap: wrap; align-items: center;
+  padding: 8px 16px; background: #000; border-bottom: 1px solid var(--current);
+  font: 12px var(--mono);
+}
+.mock-nav span { color: var(--comment); margin-right: 8px; }
+.mock-nav button {
+  font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--current);
+  padding: 4px 10px; border-radius: 4px; cursor: pointer;
+}
+.mock-nav button.on { border-color: var(--purple); color: var(--purple); }
+.page { display: none; }
+.page.on { display: block; }

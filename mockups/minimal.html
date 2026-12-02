@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup — Minimal theme (Dracula)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" rel="stylesheet">
+<style>
+:root{--bg:#282a36;--bg-dark:#21222c;--bg-darker:#191a21;--current:#44475a;--fg:#f8f8f2;--comment:#6272a4;--cyan:#8be9fd;--green:#50fa7b;--orange:#ffb86c;--pink:#ff79c6;--purple:#bd93f9;--red:#ff5555;--yellow:#f1fa8c;--mono:"JetBrains Mono","Fira Code",ui-monospace,monospace;--sans:"Inter",system-ui,sans-serif;
+--muted:#a9abc0;--line:#353747;--card:#242631}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg-darker);color:var(--fg);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--current)}
+.mock-nav{position:sticky;top:0;z-index:60;display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:8px 16px;background:#000;border-bottom:1px solid var(--current);font:12px var(--mono)}
+.mock-nav span{color:var(--comment);margin-right:8px}
+.mock-nav button{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--current);padding:4px 10px;border-radius:4px;cursor:pointer}
+.mock-nav button.on{border-color:var(--purple);color:var(--purple)}
+.page{display:none}.page.on{display:block}
+
+/* Shell */
+.site{background:var(--bg);min-height:calc(100vh - 41px)}
+header.top{position:sticky;top:41px;z-index:50;background:rgba(40,42,54,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 32px}
+.top .wrap{display:flex;align-items:center;height:60px;gap:28px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.01em}
+.brand .mark{width:28px;height:28px;border-radius:8px;background:var(--purple);color:var(--bg-darker);display:flex;align-items:center;justify-content:center;font:600 13px var(--mono)}
+.navl{display:flex;gap:4px;margin-left:auto;font-size:14px}
+.navl a{padding:6px 12px;border-radius:8px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.navl a:hover{color:var(--fg);background:var(--card)}
+.navl a.on{color:var(--fg);background:var(--card)}
+.navl a i{font-size:16px}
+.iconbtn{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--muted);border:1px solid var(--line)}
+.iconbtn:hover{color:var(--fg);border-color:var(--current)}
+
+/* Type */
+.eyebrow{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--comment);display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:18px;height:1px;background:currentColor}
+h1.display{font-size:56px;line-height:1.05;letter-spacing:-.035em;font-weight:700;margin:18px 0 16px}
+h1.display .acc{color:var(--purple)}
+.lede{font-size:19px;line-height:1.6;color:var(--muted);max-width:620px;margin:0}
+h2.sec{font-size:24px;letter-spacing:-.02em;font-weight:600;margin:0}
+.mono{font-family:var(--mono)}
+.mutedt{color:var(--muted)}
+.dim{color:var(--comment)}
+
+/* Hero */
+.hero{position:relative;padding:96px 0 72px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(to bottom,#000 0%,transparent 85%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,transparent 85%);opacity:.9}
+.hero .wrap{position:relative}
+.hero-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:end}
+.cta{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:10px;font-size:14px;font-weight:500;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;font-family:var(--sans)}
+.btn:hover{border-color:var(--current)}
+.btn.pri{background:var(--purple);border-color:var(--purple);color:var(--bg-darker)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.grn{background:var(--green);border-color:var(--green);color:var(--bg-darker)}
+
+/* Stat panel */
+.panel{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:20px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.stat .v{font:600 28px var(--sans);letter-spacing:-.02em}
+.stat .l{font:12px var(--mono);color:var(--comment)}
+.spark{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.spark .row{display:flex;justify-content:space-between;font:12px var(--mono);color:var(--comment);margin-bottom:6px}
+
+/* Section tiles */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tile{position:relative;border:1px solid var(--line);border-radius:16px;padding:24px;background:var(--card);transition:border-color .15s,transform .15s;display:block}
+.tile:hover{transform:translateY(-2px)}
+.tile .ic{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:18px}
+.tile h3{margin:0 0 6px;font-size:18px;font-weight:600;letter-spacing:-.01em}
+.tile p{margin:0;color:var(--muted);font-size:14px}
+.tile .go{position:absolute;top:24px;right:24px;color:var(--comment);font-size:18px}
+.tile .idx{font:12px var(--mono);color:var(--comment);margin-top:18px}
+.t-pro .ic{background:rgba(189,147,249,.14);color:var(--purple)}.t-pro:hover{border-color:var(--purple)}
+.t-per .ic{background:rgba(255,121,198,.14);color:var(--pink)}.t-per:hover{border-color:var(--pink)}
+.t-gam .ic{background:rgba(80,250,123,.12);color:var(--green)}.t-gam:hover{border-color:var(--green)}
+
+section.block{padding:56px 0;border-top:1px solid var(--line)}
+.sechead{display:flex;align-items:end;justify-content:space-between;margin-bottom:24px;gap:16px}
+.sechead a.more{font-size:14px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.sechead a.more:hover{color:var(--fg)}
+
+/* Article rows (list) */
+.rows{border-top:1px solid var(--line)}
+.arow{display:grid;grid-template-columns:110px 1fr auto;gap:24px;align-items:baseline;padding:18px 4px;border-bottom:1px solid var(--line)}
+.arow:hover .t{color:var(--purple)}
+.arow .d{font:13px var(--mono);color:var(--comment)}
+.arow .t{font-size:17px;font-weight:500;letter-spacing:-.01em;transition:color .12s}
+.arow .x{color:var(--muted);font-size:14px;margin-top:2px}
+.arow .m{font:12px var(--mono);color:var(--comment);white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:5px;font:12px var(--mono);padding:3px 9px;border-radius:999px;background:var(--bg-dark);border:1px solid var(--line);color:var(--muted)}
+.chip.p{color:var(--purple)}.chip.k{color:var(--pink)}.chip.g{color:var(--green)}.chip.c{color:var(--cyan)}.chip.o{color:var(--orange)}
+.chip.on{border-color:var(--purple);color:var(--purple);background:rgba(189,147,249,.1)}
+
+/* Profile */
+.prof{display:grid;grid-template-columns:1fr 320px;gap:40px;align-items:start}
+.avatar{width:72px;height:72px;border-radius:18px;background:linear-gradient(135deg,var(--purple),var(--pink));display:flex;align-items:center;justify-content:center;font:700 24px var(--sans);color:var(--bg-darker)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;font-size:14px}
+.kv dt{color:var(--comment);font-family:var(--mono);font-size:12px;padding-top:2px}
+.kv dd{margin:0}
+.bars{display:grid;gap:10px}
+.bar .lab{display:flex;justify-content:space-between;font:12px var(--mono);color:var(--muted);margin-bottom:4px}
+.bar .tr{height:6px;border-radius:3px;background:var(--bg-dark)}
+.bar .tr div{height:100%;border-radius:3px}
+
+/* Feature cards */
+.fcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.fcard{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);display:block}
+.fcard:hover{border-color:var(--current)}
+.fcard .img{aspect-ratio:16/9;background:var(--bg-dark);display:flex;align-items:center;justify-content:center;color:var(--comment);font:12px var(--mono);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.fcard .img svg{position:absolute;inset:0;width:100%;height:100%}
+.fcard .in{padding:18px}
+.fcard .t{font-weight:600;font-size:17px;margin:8px 0 4px;letter-spacing:-.01em}
+.fcard .x{color:var(--muted);font-size:14px}
+
+/* Article */
+.art{max-width:700px;margin:0 auto;padding:72px 0}
+.art h1{font-size:44px;line-height:1.1;letter-spacing:-.03em;margin:14px 0 18px}
+.byline{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted);padding-bottom:28px;border-bottom:1px solid var(--line)}
+.byline .av{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--purple),var(--pink))}
+.art p{font-size:18px;line-height:1.8;color:#e4e4ee}
+.art h2{font-size:26px;letter-spacing:-.02em;margin:44px 0 8px}
+.art pre{background:var(--bg-darker);border:1px solid var(--line);border-radius:12px;padding:18px 20px;font:14px/1.7 var(--mono);overflow:auto;position:relative}
+.art pre .lang{position:absolute;top:10px;right:14px;font-size:11px;color:var(--comment)}
+.k{color:var(--pink)}.f{color:var(--green)}.s{color:var(--yellow)}.n{color:var(--purple)}.cm{color:var(--comment)}.v{color:var(--orange)}
+.fig{margin:32px 0}
+.fig .box{border:1px solid var(--line);border-radius:12px;background:var(--bg-dark);padding:20px}
+.fig figcaption{font:12px var(--mono);color:var(--comment);margin-top:10px}
+.callout{display:flex;gap:14px;border:1px solid rgba(139,233,253,.3);background:rgba(139,233,253,.06);border-radius:12px;padding:16px 18px;margin:28px 0;font-size:15px}
+.callout i{color:var(--cyan);font-size:20px}
+.toc{position:sticky;top:130px;font-size:13px}
+.artgrid{display:grid;grid-template-columns:1fr 700px 1fr;gap:32px}
+.toc a{display:block;padding:4px 0 4px 12px;border-left:1px solid var(--line);color:var(--comment)}
+.toc a.on{color:var(--fg);border-color:var(--purple)}
+
+/* Game */
+.ghero{display:grid;grid-template-columns:1.6fr 1fr;gap:28px;margin-top:28px}
+.video{aspect-ratio:16/9;border-radius:16px;border:1px solid var(--line);background:var(--bg-darker);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.video .play{width:68px;height:68px;border-radius:50%;background:var(--green);color:var(--bg-darker);display:flex;align-items:center;justify-content:center;font-size:30px}
+.video .cap{position:absolute;left:16px;bottom:14px;font:12px var(--mono);color:var(--comment)}
+.dl{display:grid;gap:10px}
+.dl a{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.dl a:hover{border-color:var(--green)}
+.dl a i.p{font-size:22px;color:var(--fg)}
+.dl a .nm{font-weight:500;font-size:15px}
+.dl a .sz{font:12px var(--mono);color:var(--comment)}
+.dl a i.r{margin-left:auto;color:var(--green);font-size:18px}
+.meta3{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:28px 0}
+.meta3>div{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.meta3 .l{font:11px var(--mono);color:var(--comment);text-transform:uppercase;letter-spacing:.06em}
+.meta3 .mv{font-weight:600;margin-top:2px}
+form.fb{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+form.fb .full{grid-column:1/-1}
+form.fb label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px;font-weight:500}
+form.fb input,form.fb textarea,form.fb select{width:100%;font:15px var(--sans);background:var(--bg-dark);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+form.fb input:focus,form.fb textarea:focus,form.fb select:focus{outline:none;border-color:var(--purple);box-shadow:0 0 0 3px rgba(189,147,249,.2)}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg-dark);color:var(--muted);font:14px var(--mono);cursor:pointer}
+.seg button.on{border-color:var(--yellow);color:var(--yellow);background:rgba(241,250,140,.08)}
+.ok{display:flex;gap:10px;align-items:center;color:var(--green);font-size:14px}
+
+/* Editor */
+.ed{max-width:760px;margin:0 auto;padding:40px 0 80px}
+.edbar{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:36px;font-size:14px}
+.edbar .st{font:12px var(--mono);color:var(--comment);display:flex;align-items:center;gap:6px}
+.edbar .st::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--orange)}
+.ed .title{font:700 42px/1.1 var(--sans);letter-spacing:-.03em;background:none;border:none;color:var(--fg);width:100%;outline:none;padding:0}
+.ed .sub{font:20px var(--sans);background:none;border:none;color:var(--muted);width:100%;outline:none;margin:12px 0 28px;padding:0}
+.ed p{font-size:18px;line-height:1.8;color:#e4e4ee}
+.inserter{display:flex;align-items:center;gap:12px;margin:24px 0}
+.inserter .plus{width:32px;height:32px;border-radius:50%;border:1px solid var(--current);display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.inserter .opts{display:flex;gap:6px}
+.inserter .opts span{display:flex;gap:6px;align-items:center;font-size:13px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;color:var(--muted);background:var(--card)}
+.floatbar{display:inline-flex;gap:2px;padding:4px;border-radius:10px;background:var(--bg-darker);border:1px solid var(--current);margin:6px 0 18px}
+.floatbar span{width:30px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:6px;color:var(--fg);font-size:15px}
+.floatbar span:hover{background:var(--current)}
+.hl{background:rgba(189,147,249,.25);border-radius:3px}
+
+footer.foot{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--comment);font-size:13px}
+footer.foot .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+footer.foot .soc{display:flex;gap:8px}
+@media (max-width:860px){.hero-grid,.prof,.ghero{grid-template-columns:1fr}.tiles{grid-template-columns:1fr}h1.display{font-size:40px}.arow{grid-template-columns:1fr}.navl a span{display:none}.artgrid{grid-template-columns:1fr}.toc{display:none}.meta3{grid-template-columns:1fr 1fr}form.fb{grid-template-columns:1fr}.wrap{padding:0 20px}}
+@media (prefers-reduced-motion:reduce){.tile{transition:none}.tile:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="mock-nav" role="navigation" aria-label="Mockup pages">
+  <span>MOCKUP · minimal theme →</span>
+  <button data-p="home" class="on">home</button>
+  <button data-p="pro">professional</button>
+  <button data-p="article">article</button>
+  <button data-p="personal">personal</button>
+  <button data-p="game">game</button>
+  <button data-p="editor">editor</button>
+</div>
+
+<div class="site">
+<header class="top"><div class="wrap">
+  <a href="#" class="brand" data-go="home"><span class="mark">yn</span>Your Name</a>
+  <nav class="navl" aria-label="Main">
+    <a href="#" data-go="pro" class="n-pro"><i class="ti ti-briefcase"></i><span>Professional</span></a>
+    <a href="#" data-go="personal" class="n-personal"><i class="ti ti-sparkles"></i><span>Personal</span></a>
+    <a href="#" data-go="game" class="n-game"><i class="ti ti-device-gamepad-2"></i><span>Games</span></a>
+  </nav>
+  <a href="#" class="iconbtn" aria-label="Search"><i class="ti ti-search"></i></a>
+  <a href="#" class="iconbtn" aria-label="RSS"><i class="ti ti-rss"></i></a>
+</div></header>
+
+<!-- ============ HOME ============ -->
+<main class="page on" id="home">
+  <div class="hero"><div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">data · games · dice</div>
+        <h1 class="display">Hi, I'm Your Name.<br><span class="acc">I turn data into decisions</span> and ideas into games.</h1>
+        <p class="lede">Data scientist writing about forecasting, experimentation and ML in production. Off the clock: indie game dev and running D&amp;D campaigns.</p>
+        <div class="cta">
+          <a href="#" class="btn pri" data-go="pro"><i class="ti ti-briefcase"></i>Professional</a>
+          <a href="#" class="btn" data-go="personal"><i class="ti ti-sparkles"></i>Personal</a>
+          <a href="#" class="btn"><i class="ti ti-file-download"></i>Résumé</a>
+        </div>
+      </div>
+      <div class="panel" aria-label="Site stats">
+        <div class="stats">
+          <div class="stat"><div class="v" style="color:var(--purple)">24</div><div class="l">articles</div></div>
+          <div class="stat"><div class="v" style="color:var(--pink)">26</div><div class="l">hobby posts</div></div>
+          <div class="stat"><div class="v" style="color:var(--green)">2</div><div class="l">games</div></div>
+        </div>
+        <div class="spark">
+          <div class="row"><span>posts / month</span><span>12 mo</span></div>
+          <svg viewBox="0 0 300 60" width="100%" height="60" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0,48 L27,42 L54,44 L81,30 L109,34 L136,22 L163,28 L190,16 L218,24 L245,12 L272,18 L300,6" fill="none" stroke="#bd93f9" stroke-width="2"/>
+            <path d="M0,48 L27,42 L54,44 L81,30 L109,34 L136,22 L163,28 L190,16 L218,24 L245,12 L272,18 L300,6 L300,60 L0,60Z" fill="rgba(189,147,249,.12)"/>
+            <circle cx="300" cy="6" r="3" fill="#bd93f9"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div></div>
+
+  <section class="block"><div class="wrap">
+    <div class="tiles">
+      <a href="#" class="tile t-pro" data-go="pro"><div class="ic"><i class="ti ti-chart-dots-3"></i></div><i class="ti ti-arrow-up-right go"></i><h3>Professional</h3><p>Résumé, LinkedIn and data science writing.</p><div class="idx">01 / ml · forecasting · experimentation</div></a>
+      <a href="#" class="tile t-per" data-go="personal"><div class="ic"><i class="ti ti-dice-5"></i></div><i class="ti ti-arrow-up-right go"></i><h3>Personal</h3><p>D&amp;D campaigns, one-shots and devlogs.</p><div class="idx">02 / dnd · gamedev</div></a>
+      <a href="#" class="tile t-gam" data-go="game"><div class="ic"><i class="ti ti-device-gamepad-2"></i></div><i class="ti ti-arrow-up-right go"></i><h3>Games</h3><p>Play my games and tell me what broke.</p><div class="idx">03 / downloads · feedback</div></a>
+    </div>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <div class="sechead"><h2 class="sec">Latest</h2><a href="#" class="more">All writing <i class="ti ti-arrow-right"></i></a></div>
+    <div class="rows">
+      <a href="#" class="arow" data-go="article"><span class="d">2026-11-28</span><div><div class="t">Feature stores without the hype</div><div class="x">What a feature store actually buys you, and when a well-modeled table is enough.</div></div><span class="chip p"><i class="ti ti-hash"></i>ml</span></a>
+      <a href="#" class="arow" data-go="article"><span class="d">2026-11-20</span><div><div class="t">Running horror one-shots that actually scare</div><div class="x">Pacing, dread, and never showing the monster in act one.</div></div><span class="chip k"><i class="ti ti-hash"></i>dnd</span></a>
+      <a href="#" class="arow" data-go="game"><span class="d">2026-11-02</span><div><div class="t">Project Name v0.4 is out</div><div class="x">New boss, controller support, and 40 bug fixes.</div></div><span class="chip g"><i class="ti ti-hash"></i>release</span></a>
+    </div>
+  </div></section>
+</main>
+
+<!-- ============ PROFESSIONAL ============ -->
+<main class="page" id="pro">
+  <div class="wrap" style="padding-top:64px;padding-bottom:16px">
+    <div class="prof">
+      <div>
+        <div class="avatar">YN</div>
+        <div class="eyebrow" style="margin-top:22px">professional</div>
+        <h1 class="display" style="font-size:44px">Data Scientist at Company.</h1>
+        <p class="lede">Two or three sentences on focus areas — forecasting, experimentation, and getting ML out of notebooks and into production.</p>
+        <div class="cta">
+          <a href="#" class="btn pri"><i class="ti ti-file-download"></i>Download résumé</a>
+          <a href="#" class="btn"><i class="ti ti-brand-linkedin"></i>LinkedIn</a>
+          <a href="#" class="btn"><i class="ti ti-brand-github"></i>GitHub</a>
+          <a href="#" class="btn"><i class="ti ti-mail"></i>Email</a>
+        </div>
+      </div>
+      <div class="panel">
+        <dl class="kv">
+          <dt>role</dt><dd>Data Scientist</dd>
+          <dt>based</dt><dd>City, ST</dd>
+          <dt>stack</dt><dd>Python · SQL · dbt · PyTorch</dd>
+          <dt>open to</dt><dd><span class="chip g" style="padding:1px 8px">speaking</span> <span class="chip c" style="padding:1px 8px">writing</span></dd>
+        </dl>
+        <div class="bars" style="margin-top:20px;padding-top:18px;border-top:1px solid var(--line)">
+          <div class="bar"><div class="lab"><span>python</span><span>0.95</span></div><div class="tr"><div style="width:95%;background:var(--purple)"></div></div></div>
+          <div class="bar"><div class="lab"><span>sql</span><span>0.90</span></div><div class="tr"><div style="width:90%;background:var(--pink)"></div></div></div>
+          <div class="bar"><div class="lab"><span>forecasting</span><span>0.80</span></div><div class="tr"><div style="width:80%;background:var(--cyan)"></div></div></div>
+          <div class="bar"><div class="lab"><span>mlops</span><span>0.65</span></div><div class="tr"><div style="width:65%;background:var(--green)"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="block" style="margin-top:48px"><div class="wrap">
+    <div class="sechead"><h2 class="sec">Writing</h2>
+      <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip on">all</span><span class="chip">ml</span><span class="chip">forecasting</span><span class="chip">experimentation</span><span class="chip">career</span></div></div>
+    <div class="fcards">
+      <a href="#" class="fcard" data-go="article"><div class="img"><svg viewBox="0 0 320 180" aria-hidden="true"><g fill="#bd93f9" opacity=".8"><circle cx="40" cy="120" r="4"/><circle cx="80" cy="90" r="4"/><circle cx="120" cy="100" r="4"/><circle cx="160" cy="70" r="4"/><circle cx="200" cy="80" r="4"/><circle cx="240" cy="50" r="4"/><circle cx="280" cy="60" r="4"/></g><path d="M30 130 L290 45" stroke="#ff79c6" stroke-width="2" stroke-dasharray="4 5"/></svg></div><div class="in"><span class="chip p"><i class="ti ti-hash"></i>ml</span><div class="t">Feature stores without the hype</div><div class="x">When a well-modeled table is enough.</div><div class="dim mono" style="font-size:12px;margin-top:12px">2026-11-28 · 8 min</div></div></a>
+      <a href="#" class="fcard" data-go="article"><div class="img"><svg viewBox="0 0 320 180" aria-hidden="true"><path d="M0 120 C40 100 60 140 100 110 S160 60 200 90 S260 70 320 40" fill="none" stroke="#ffb86c" stroke-width="2"/><path d="M0 130 C40 110 60 150 100 120 S160 75 200 100 S260 85 320 55 L320 25 C260 55 240 60 200 80 S140 50 100 100 S40 90 0 110Z" fill="rgba(255,184,108,.12)"/></svg></div><div class="in"><span class="chip o"><i class="ti ti-hash"></i>forecasting</span><div class="t">Hierarchical forecasting in practice</div><div class="x">Making store, region and national numbers add up.</div><div class="dim mono" style="font-size:12px;margin-top:12px">2026-10-14 · 12 min</div></div></a>
+      <a href="#" class="fcard" data-go="article"><div class="img"><svg viewBox="0 0 320 180" aria-hidden="true"><rect x="90" y="60" width="50" height="90" rx="4" fill="#6272a4"/><rect x="180" y="40" width="50" height="110" rx="4" fill="#50fa7b"/><line x1="115" y1="45" x2="115" y2="75" stroke="#f8f8f2"/><line x1="205" y1="25" x2="205" y2="55" stroke="#f8f8f2"/></svg></div><div class="in"><span class="chip g"><i class="ti ti-hash"></i>experimentation</span><div class="t">A/B tests your PM will believe</div><div class="x">Pre-registration, CUPED, and the one chart that ends arguments.</div><div class="dim mono" style="font-size:12px;margin-top:12px">2026-09-02 · 6 min</div></div></a>
+    </div>
+  </div></section>
+</main>
+
+<!-- ============ ARTICLE ============ -->
+<main class="page" id="article">
+  <div class="wrap"><div class="artgrid">
+    <div></div>
+    <article class="art">
+      <a href="#" data-go="pro" class="dim" style="font-size:14px;display:inline-flex;gap:6px;align-items:center"><i class="ti ti-arrow-left"></i>Writing</a>
+      <div style="margin-top:28px"><span class="chip p"><i class="ti ti-hash"></i>ml</span> <span class="chip c"><i class="ti ti-hash"></i>sql</span></div>
+      <h1>Feature stores without the hype</h1>
+      <div class="byline"><span class="av"></span><div><div style="color:var(--fg);font-weight:500">Your Name</div><div class="mono" style="font-size:12px">2026-11-28 · 8 min read</div></div>
+        <span style="margin-left:auto;display:flex;gap:8px"><a class="iconbtn" href="#" aria-label="Share on LinkedIn"><i class="ti ti-brand-linkedin"></i></a><a class="iconbtn" href="#" aria-label="Copy link"><i class="ti ti-link"></i></a></span></div>
+      <p style="margin-top:32px">Clean, editorial long-form: Inter at 18px with generous leading and a 700px measure. Mono appears only where it means something — code, dates, tags and figure captions.</p>
+      <h2 id="problem">The problem</h2>
+      <p>Paragraph copy continues here. Inline <code class="mono" style="font-size:15px;color:var(--pink);background:var(--bg-darker);padding:2px 6px;border-radius:5px">code</code> gets a quiet chip.</p>
+<pre><span class="lang">python</span><span class="k">import</span> pandas <span class="k">as</span> pd
+
+<span class="cm"># rolling 7-day spend per customer</span>
+<span class="v">features</span> = (
+    df.<span class="f">groupby</span>(<span class="s">"customer_id"</span>)[<span class="s">"amount"</span>]
+      .<span class="f">rolling</span>(<span class="s">"7D"</span>).<span class="f">sum</span>()
+)</pre>
+      <figure class="fig"><div class="box">
+        <svg viewBox="0 0 600 200" width="100%" aria-label="Example chart"><g stroke="#353747"><line x1="40" y1="20" x2="40" y2="170"/><line x1="40" y1="170" x2="590" y2="170"/><line x1="40" y1="120" x2="590" y2="120" stroke-dasharray="3 4"/><line x1="40" y1="70" x2="590" y2="70" stroke-dasharray="3 4"/></g>
+          <path d="M40 150 L100 140 L160 145 L220 120 L280 110 L340 115 L400 90 L460 80 L520 60 L590 50" fill="none" stroke="#bd93f9" stroke-width="2.5"/>
+          <path d="M40 160 L100 155 L160 150 L220 140 L280 138 L340 130 L400 125 L460 118 L520 110 L590 104" fill="none" stroke="#ff79c6" stroke-width="2.5" stroke-dasharray="6 5"/>
+          <g font-family="JetBrains Mono" font-size="11" fill="#6272a4"><text x="8" y="174">0</text><text x="4" y="124">50</text><text x="0" y="74">100</text></g>
+          <g font-family="JetBrains Mono" font-size="11"><text x="460" y="30" fill="#bd93f9">● with feature store</text><text x="460" y="46" fill="#ff79c6">● baseline</text></g></svg>
+      </div><figcaption>fig. 1 — charts follow the Dracula series order: purple, pink, cyan, green, orange</figcaption></figure>
+      <div class="callout"><i class="ti ti-info-circle"></i><div><strong>Note.</strong> Callouts use a tinted accent border instead of heavy fills.</div></div>
+      <h2 id="video">Video</h2>
+      <div class="video" style="margin:18px 0"><div class="play"><i class="ti ti-player-play"></i></div><span class="cap">video embed · 2:41</span></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px">
+        <a href="#" class="panel"><div class="dim mono" style="font-size:12px">← previous</div><div style="font-weight:500;margin-top:4px">A/B tests your PM will believe</div></a>
+        <a href="#" class="panel" style="text-align:right"><div class="dim mono" style="font-size:12px">next →</div><div style="font-weight:500;margin-top:4px">Hierarchical forecasting</div></a>
+      </div>
+    </article>
+    <aside><nav class="toc" aria-label="On this page"><div class="eyebrow" style="margin-bottom:10px">on this page</div><a href="#" class="on">The problem</a><a href="#">Figure</a><a href="#">Video</a></nav></aside>
+  </div></div>
+</main>
+
+<!-- ============ PERSONAL ============ -->
+<main class="page" id="personal">
+  <div class="wrap" style="padding-top:64px">
+    <div class="eyebrow">personal</div>
+    <h1 class="display" style="font-size:44px">Dice, devlogs and side quests.</h1>
+    <p class="lede">Campaign recaps, DM notes, one-shots, and the messy middle of making games.</p>
+    <div style="display:flex;gap:6px;margin-top:24px"><span class="chip on">all</span><span class="chip k"><i class="ti ti-dice-5"></i>dnd</span><span class="chip c"><i class="ti ti-code"></i>gamedev</span></div>
+  </div>
+
+  <section class="block" style="margin-top:40px;border-top:none;padding-top:0"><div class="wrap">
+    <a href="#" class="fcard" data-go="game" style="display:grid;grid-template-columns:1.2fr 1fr">
+      <div class="img" style="aspect-ratio:auto;min-height:220px;border-bottom:none;border-right:1px solid var(--line)">game key art</div>
+      <div class="in" style="padding:28px;display:flex;flex-direction:column;justify-content:center">
+        <span class="chip g" style="align-self:start"><i class="ti ti-rocket"></i>v0.4 · out now</span>
+        <div class="t" style="font-size:24px;margin-top:14px">Project Name</div>
+        <div class="x">One-line pitch for the game. Roguelite · Windows, macOS, Linux.</div>
+        <div class="cta" style="margin-top:20px"><span class="btn grn"><i class="ti ti-download"></i>Download</span><span class="btn"><i class="ti ti-player-play"></i>Trailer</span></div>
+      </div>
+    </a>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <div class="sechead"><h2 class="sec">Posts</h2></div>
+    <div class="rows">
+      <a href="#" class="arow" data-go="article"><span class="d">2026-11-20</span><div><div class="t">Running horror one-shots that actually scare</div><div class="x">Pacing, dread, and never showing the monster in act one.</div></div><span class="chip k"><i class="ti ti-dice-5"></i>dnd</span></a>
+      <a href="#" class="arow" data-go="article"><span class="d">2026-11-08</span><div><div class="t">Campaign recap: Cragmaw Castle</div><div class="x">What the party did, what they missed, and what's next.</div></div><span class="chip k"><i class="ti ti-dice-5"></i>dnd</span></a>
+      <a href="#" class="arow" data-go="article"><span class="d">2026-11-02</span><div><div class="t">Devlog #12: controller support</div><div class="x">Input remapping, dead zones, and one very annoying bug.</div></div><span class="chip c"><i class="ti ti-code"></i>gamedev</span></a>
+    </div>
+  </div></section>
+</main>
+
+<!-- ============ GAME ============ -->
+<main class="page" id="game">
+  <div class="wrap" style="padding-top:56px;padding-bottom:24px">
+    <a href="#" data-go="personal" class="dim" style="font-size:14px;display:inline-flex;gap:6px;align-items:center"><i class="ti ti-arrow-left"></i>Personal</a>
+    <div style="display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:18px">
+      <div><div class="eyebrow">game · roguelite</div><h1 class="display" style="font-size:48px;margin-bottom:8px">Project Name</h1><p class="lede">One-line pitch that sells the game in a sentence.</p></div>
+      <a href="#" class="btn" style="height:40px"><i class="ti ti-external-link"></i>itch.io</a>
+    </div>
+    <div class="ghero">
+      <div class="video"><div class="play"><i class="ti ti-player-play"></i></div><span class="cap">trailer · 1:24</span></div>
+      <div>
+        <div class="eyebrow" style="margin-bottom:12px">download v0.4.0</div>
+        <div class="dl">
+          <a href="#"><i class="ti ti-brand-windows p"></i><div><div class="nm">Windows</div><div class="sz">x64 · .zip · 212 MB</div></div><i class="ti ti-download r"></i></a>
+          <a href="#"><i class="ti ti-brand-apple p"></i><div><div class="nm">macOS</div><div class="sz">universal · .dmg · 230 MB</div></div><i class="ti ti-download r"></i></a>
+          <a href="#"><i class="ti ti-brand-ubuntu p"></i><div><div class="nm">Linux</div><div class="sz">x86_64 · .tar.gz · 205 MB</div></div><i class="ti ti-download r"></i></a>
+        </div>
+        <div class="dim mono" style="font-size:11px;margin-top:10px">sha256 checksums on the release page</div>
+      </div>
+    </div>
+    <div class="meta3">
+      <div><div class="l">version</div><div class="mv">0.4.0</div></div>
+      <div><div class="l">released</div><div class="mv">2026-11-02</div></div>
+      <div><div class="l">engine</div><div class="mv">Godot</div></div>
+      <div><div class="l">playtime</div><div class="mv">~2 hrs</div></div>
+    </div>
+    <p class="mutedt" style="max-width:700px;font-size:17px;line-height:1.75">Description of the game, features, controls and known issues. Screenshot gallery goes below this.</p>
+  </div>
+
+  <section class="block"><div class="wrap" style="display:grid;grid-template-columns:1fr 1.4fr;gap:48px">
+    <div><h2 class="sec">Feedback</h2><p class="mutedt" style="font-size:15px">Bugs, ideas, or just how it felt. Every submission is read — and yes, it ends up in a dataframe.</p>
+      <div class="panel" style="margin-top:20px"><div class="eyebrow" style="margin-bottom:10px">avg rating · v0.4</div><div style="display:flex;align-items:baseline;gap:8px"><span style="font:600 32px var(--sans)">4.3</span><span class="dim mono" style="font-size:12px">/ 5 · n=58</span></div>
+        <div style="display:flex;gap:4px;align-items:end;height:40px;margin-top:10px"><div style="flex:1;height:10%;background:var(--current);border-radius:3px"></div><div style="flex:1;height:15%;background:var(--current);border-radius:3px"></div><div style="flex:1;height:35%;background:var(--current);border-radius:3px"></div><div style="flex:1;height:80%;background:var(--yellow);border-radius:3px"></div><div style="flex:1;height:100%;background:var(--yellow);border-radius:3px"></div></div></div>
+    </div>
+    <form class="fb" onsubmit="event.preventDefault();this.querySelector('.ok').hidden=false">
+      <div><label for="n">Name <span class="dim">(optional)</span></label><input id="n" placeholder="Anonymous"></div>
+      <div><label for="e">Email <span class="dim">(optional)</span></label><input id="e" type="email" placeholder="you@example.com"></div>
+      <div class="full"><label>Rating</label><div class="seg" role="group" aria-label="Rating"><button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button" class="on">4</button><button type="button">5</button></div></div>
+      <div class="full"><label for="k">Type</label><select id="k"><option>General feedback</option><option>Bug report</option><option>Feature idea</option></select></div>
+      <div class="full"><label for="m">Message</label><textarea id="m" rows="5" placeholder="What worked, what didn't, what broke…"></textarea></div>
+      <div class="full" style="display:flex;align-items:center;gap:16px"><button class="btn pri" type="submit"><i class="ti ti-send"></i>Send feedback</button><span class="ok" hidden><i class="ti ti-circle-check"></i>Thanks — received.</span></div>
+    </form>
+  </div></section>
+</main>
+
+<!-- ============ EDITOR ============ -->
+<main class="page" id="editor">
+  <div class="wrap"><div class="ed">
+    <div class="edbar"><span class="brand" style="font-size:14px"><span class="mark" style="width:24px;height:24px;font-size:11px">yn</span>Draft</span><span class="st">unsaved changes</span>
+      <span style="margin-left:auto;display:flex;gap:8px"><span class="btn" style="height:34px"><i class="ti ti-settings"></i>Settings</span><span class="btn" style="height:34px"><i class="ti ti-eye"></i>Preview</span><span class="btn pri" style="height:34px"><i class="ti ti-upload"></i>Publish</span></span></div>
+    <div style="display:flex;gap:6px;margin-bottom:24px"><span class="chip p"><i class="ti ti-folder"></i>professional</span><span class="chip"><i class="ti ti-plus"></i>add tag</span><span class="chip"><i class="ti ti-photo"></i>cover image</span></div>
+    <input class="title" value="Untitled article" aria-label="Title">
+    <input class="sub" placeholder="Add a subtitle…" aria-label="Subtitle">
+    <p>Start writing. Select text to format it — <span class="hl">like this</span>.</p>
+    <div class="floatbar"><span><i class="ti ti-bold"></i></span><span><i class="ti ti-italic"></i></span><span><i class="ti ti-link"></i></span><span><i class="ti ti-h-2"></i></span><span><i class="ti ti-quote"></i></span><span><i class="ti ti-code"></i></span></div>
+    <div class="inserter"><span class="plus"><i class="ti ti-plus"></i></span><div class="opts"><span><i class="ti ti-photo"></i>Image</span><span><i class="ti ti-movie"></i>Video</span><span><i class="ti ti-code"></i>Code</span><span><i class="ti ti-chart-line"></i>Chart</span><span><i class="ti ti-info-circle"></i>Callout</span></div></div>
+    <p class="dim" style="font-size:13px" >Press <span class="mono">/</span> for blocks · <span class="mono">⌘S</span> to save · images upload on paste</p>
+  </div></div>
+</main>
+
+<footer class="foot"><div class="wrap"><span class="mono">© 2026 Your Name · built with Astro · dracula</span>
+  <span class="soc"><a class="iconbtn" href="#" aria-label="LinkedIn"><i class="ti ti-brand-linkedin"></i></a><a class="iconbtn" href="#" aria-label="GitHub"><i class="ti ti-brand-github"></i></a><a class="iconbtn" href="#" aria-label="itch.io"><i class="ti ti-device-gamepad-2"></i></a><a class="iconbtn" href="#" aria-label="RSS"><i class="ti ti-rss"></i></a></span></div></footer>
+</div>
+
+<script>
+const navMap={pro:'n-pro',personal:'n-personal',game:'n-game',article:'n-pro'};
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id===id));
+ document.querySelectorAll('.mock-nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===id));
+ document.querySelectorAll('.navl a').forEach(a=>a.classList.toggle('on',a.classList.contains(navMap[id])));
+ document.querySelector('footer.foot').style.display=id==='editor'?'none':'';window.scrollTo(0,0)}
+document.querySelectorAll('.mock-nav button').forEach(b=>b.onclick=()=>go(b.dataset.p));
+document.querySelectorAll('[data-go]').forEach(a=>a.onclick=e=>{e.preventDefault();go(a.dataset.go)});
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
+</script>
+</body>
+</html>

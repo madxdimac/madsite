@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup — Terminal theme (Dracula)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" rel="stylesheet">
+<style>
+:root{--bg:#282a36;--bg-dark:#21222c;--bg-darker:#191a21;--current:#44475a;--fg:#f8f8f2;--comment:#6272a4;--cyan:#8be9fd;--green:#50fa7b;--orange:#ffb86c;--pink:#ff79c6;--purple:#bd93f9;--red:#ff5555;--yellow:#f1fa8c;--mono:"JetBrains Mono","Fira Code",ui-monospace,monospace;--sans:"Inter",system-ui,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg-darker);color:var(--fg);font:15px/1.7 var(--mono)}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+::selection{background:var(--current)}
+.mock-nav{position:sticky;top:0;z-index:50;display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:8px 16px;background:#000;border-bottom:1px solid var(--current);font-size:12px}
+.mock-nav span{color:var(--comment);margin-right:8px}
+.mock-nav button{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--current);padding:4px 10px;border-radius:4px;cursor:pointer}
+.mock-nav button.on{border-color:var(--purple);color:var(--purple)}
+.page{display:none}.page.on{display:block}
+
+/* Window chrome */
+.win{max-width:1040px;margin:32px auto;background:var(--bg);border:1px solid var(--current);border-radius:10px;overflow:hidden;box-shadow:0 20px 60px #0008}
+.titlebar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--bg-dark);border-bottom:1px solid var(--current);font-size:12px;color:var(--comment)}
+.dot{width:12px;height:12px;border-radius:50%}
+.titlebar .path{margin-left:12px}
+.titlebar .tabs{margin-left:auto;display:flex;gap:14px}
+.titlebar .tabs a{color:var(--comment)}
+.titlebar .tabs a.on{color:var(--fg)}
+.body{padding:28px 36px 40px}
+.prompt .u{color:var(--green)}.prompt .p{color:var(--purple)}
+.prompt{margin:0}
+.cmd{color:var(--fg)}
+.muted{color:var(--comment)}
+.cur{display:inline-block;width:9px;height:18px;background:var(--fg);vertical-align:-3px;animation:b 1s step-end infinite}
+@keyframes b{50%{opacity:0}}
+h1.hello{font-size:34px;line-height:1.2;color:var(--pink);margin:10px 0 4px;font-weight:700}
+.ascii{color:var(--purple);font-size:11px;line-height:1.15;margin:0 0 8px;white-space:pre}
+.ls{margin:8px 0 18px;display:grid;gap:2px}
+.ls a{display:grid;grid-template-columns:110px 40px 220px 1fr;gap:12px;padding:4px 8px;border-radius:4px;color:var(--fg)}
+.ls a:hover{background:var(--current);text-decoration:none}
+.ls .perm,.ls .sz{color:var(--comment)}
+.ls i{margin-right:6px}
+.c-pro{color:var(--purple)}.c-per{color:var(--pink)}.c-gam{color:var(--green)}.c-cy{color:var(--cyan)}.c-or{color:var(--orange)}.c-ye{color:var(--yellow)}
+.box{border:1px solid var(--current);border-radius:6px;padding:16px 18px;margin:14px 0;background:var(--bg-dark)}
+.box h3{margin:0 0 6px;font-size:15px}
+.links{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0 24px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--current);border-radius:6px;color:var(--fg);background:var(--bg-dark);font:inherit;font-size:14px;cursor:pointer}
+.btn:hover{border-color:var(--cyan);text-decoration:none}
+.btn.primary{border-color:var(--green);color:var(--green)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:10px}
+.card{border:1px solid var(--current);border-radius:6px;background:var(--bg-dark);overflow:hidden;color:var(--fg);display:block}
+.card:hover{border-color:var(--purple);text-decoration:none}
+.card .thumb{height:120px;background:repeating-linear-gradient(135deg,#2d2f3d 0 10px,#2a2c39 10px 20px);display:flex;align-items:center;justify-content:center;color:var(--comment);font-size:12px}
+.card .in{padding:12px 14px}
+.card .meta{font-size:12px;color:var(--comment)}
+.card .t{font-weight:700;margin:4px 0}
+.card .ex{font-family:var(--sans);font-size:14px;color:#d6d6e0;line-height:1.55}
+.tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:10px;border:1px solid currentColor;margin-right:6px}
+/* Article */
+.article{max-width:720px;margin:0 auto}
+.article .md-h{color:var(--purple);font-size:28px;line-height:1.3;margin:18px 0 4px}
+.article .md-h::before{content:"# ";color:var(--comment)}
+.article h2{color:var(--pink);font-size:20px;margin:28px 0 6px}
+.article h2::before{content:"## ";color:var(--comment)}
+.article p{font-family:var(--sans);font-size:17px;line-height:1.75;color:#e6e6ef}
+.article pre{background:var(--bg-darker);border:1px solid var(--current);border-radius:6px;padding:14px 16px;overflow:auto;font-size:14px;line-height:1.6}
+.k{color:var(--pink)}.f{color:var(--green)}.s{color:var(--yellow)}.n{color:var(--purple)}.cm{color:var(--comment)}.v{color:var(--orange)}
+figure{margin:20px 0}
+figure .img{height:240px;border-radius:6px;border:1px solid var(--current);background:repeating-linear-gradient(135deg,#2d2f3d 0 10px,#2a2c39 10px 20px);display:flex;align-items:center;justify-content:center;color:var(--comment)}
+figcaption{font-size:12px;color:var(--comment);margin-top:6px}
+/* Game page */
+.video{aspect-ratio:16/9;border:1px solid var(--current);border-radius:6px;background:#111218;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;color:var(--comment);margin:12px 0}
+.video i{font-size:56px;color:var(--green)}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0 24px}
+.dl a{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--current);border-radius:6px;background:var(--bg-dark);color:var(--fg)}
+.dl a:hover{border-color:var(--green);text-decoration:none}
+.dl a i{font-size:22px;color:var(--green)}
+.dl small{display:block;color:var(--comment);font-size:11px}
+form.fb{display:grid;gap:12px;max-width:640px}
+form.fb label{font-size:13px;color:var(--cyan)}
+form.fb label::before{content:"$ ";color:var(--comment)}
+form.fb input,form.fb textarea,form.fb select{width:100%;font:inherit;font-size:14px;background:var(--bg-darker);color:var(--fg);border:1px solid var(--current);border-radius:4px;padding:8px 10px}
+form.fb input:focus,form.fb textarea:focus,form.fb select:focus{outline:none;border-color:var(--purple)}
+.stars{display:flex;gap:4px;color:var(--yellow);font-size:20px}
+/* Editor */
+.editor{display:grid;grid-template-columns:220px 1fr;min-height:560px}
+.editor aside{border-right:1px solid var(--current);background:var(--bg-dark);padding:14px;font-size:13px}
+.editor aside div{padding:3px 6px;border-radius:4px;color:var(--comment)}
+.editor aside div.on{background:var(--current);color:var(--fg)}
+.toolbar{display:flex;gap:4px;padding:8px 14px;border-bottom:1px solid var(--current);background:var(--bg-dark)}
+.toolbar button{background:none;border:1px solid transparent;color:var(--fg);font:inherit;padding:4px 8px;border-radius:4px;cursor:pointer}
+.toolbar button:hover{border-color:var(--current)}
+.toolbar .sp{flex:1}
+.ed-body{padding:24px 40px}
+.ed-body .ttl{font-size:28px;color:var(--purple);border:none;background:none;width:100%;font-family:var(--mono);font-weight:700;padding:0;outline:none}
+.ed-body p{font-family:var(--sans);font-size:17px;color:#e6e6ef}
+.block-hint{border:1px dashed var(--current);border-radius:6px;padding:14px;color:var(--comment);display:flex;gap:16px;align-items:center;font-size:13px}
+.statusbar{display:flex;gap:18px;padding:4px 14px;font-size:11px;background:var(--purple);color:var(--bg)}
+footer.sb{display:flex;justify-content:space-between;padding:4px 14px;font-size:11px;background:var(--bg-dark);border-top:1px solid var(--current);color:var(--comment)}
+.hint{font-size:12px;color:var(--comment);margin-top:22px}
+@media (max-width:700px){.body{padding:20px}.ls a{grid-template-columns:1fr}.ls .perm,.ls .sz{display:none}.editor{grid-template-columns:1fr}.editor aside{display:none}}
+</style>
+</head>
+<body>
+
+<div class="mock-nav" role="navigation" aria-label="Mockup pages">
+  <span>MOCKUP · terminal theme →</span>
+  <button data-p="home" class="on">~ (welcome)</button>
+  <button data-p="pro">~/professional</button>
+  <button data-p="article">article</button>
+  <button data-p="personal">~/personal</button>
+  <button data-p="game">~/games/&lt;slug&gt;</button>
+  <button data-p="editor">/admin editor</button>
+</div>
+
+<!-- ============ WELCOME ============ -->
+<section class="page on" id="home">
+<div class="win">
+  <div class="titlebar"><span class="dot" style="background:var(--red)"></span><span class="dot" style="background:var(--yellow)"></span><span class="dot" style="background:var(--green)"></span><span class="path">you@site: ~</span></div>
+  <div class="body">
+    <p class="prompt"><span class="u">you@site</span>:<span class="p">~</span>$ <span class="cmd">neofetch --about</span></p>
+<pre class="ascii">
+ ██╗   ██╗ ██████╗ ██╗   ██╗
+ ╚██╗ ██╔╝██╔═══██╗██║   ██║
+  ╚████╔╝ ██║   ██║██║   ██║
+   ╚██╔╝  ██║   ██║██║   ██║
+    ██║   ╚██████╔╝╚██████╔╝
+    ╚═╝    ╚═════╝  ╚═════╝ </pre>
+    <h1 class="hello">Hi, I'm Your Name.</h1>
+    <div class="muted"># data scientist · game developer · dungeon master</div>
+    <div style="margin-top:6px"><span class="c-cy">role</span>: Data Scientist @ Company &nbsp; <span class="c-cy">location</span>: City, ST &nbsp; <span class="c-cy">shell</span>: python</div>
+
+    <p class="prompt" style="margin-top:22px"><span class="u">you@site</span>:<span class="p">~</span>$ <span class="cmd">ls -l --icons</span></p>
+    <div class="ls">
+      <a href="#" data-go="pro"><span class="perm">drwxr-xr-x</span><span class="sz">—</span><span class="c-pro"><i class="ti ti-briefcase"></i>professional/</span><span class="muted">resume · linkedin · data science articles</span></a>
+      <a href="#" data-go="personal"><span class="perm">drwxr-xr-x</span><span class="sz">—</span><span class="c-per"><i class="ti ti-dice-5"></i>personal/</span><span class="muted">d&amp;d · game dev blog</span></a>
+      <a href="#" data-go="game"><span class="perm">drwxr-xr-x</span><span class="sz">—</span><span class="c-gam"><i class="ti ti-device-gamepad-2"></i>games/</span><span class="muted">downloads · trailers · feedback</span></a>
+      <a href="#"><span class="perm">-rw-r--r--</span><span class="sz">142K</span><span class="c-cy"><i class="ti ti-file-cv"></i>resume.pdf</span><span class="muted">updated 2026-11</span></a>
+      <a href="#"><span class="perm">lrwxrwxrwx</span><span class="sz">—</span><span class="c-or"><i class="ti ti-brand-linkedin"></i>linkedin</span><span class="muted">→ linkedin.com/in/you</span></a>
+    </div>
+
+    <p class="prompt"><span class="u">you@site</span>:<span class="p">~</span>$ <span class="cmd">tail -n 3 ~/*/latest.log</span></p>
+    <div style="margin:4px 0 18px">
+      <div><span class="muted">2026-11-28</span> <span class="c-pro">[pro]</span> Feature stores without the hype</div>
+      <div><span class="muted">2026-11-20</span> <span class="c-per">[d&amp;d]</span> Running horror one-shots that actually scare</div>
+      <div><span class="muted">2026-11-02</span> <span class="c-gam">[games]</span> v0.4 released — new boss, controller support</div>
+    </div>
+
+    <p class="prompt"><span class="u">you@site</span>:<span class="p">~</span>$ <span class="cur"></span></p>
+    <div class="hint">tip: click any entry above, or type <span class="c-or">help</span> · <span class="c-or">cd professional</span> · <span class="c-or">ls games</span></div>
+  </div>
+  <footer class="sb"><span>NORMAL</span><span>utf-8 · dracula · 3 dirs, 2 files</span></footer>
+</div>
+</section>
+
+<!-- ============ PROFESSIONAL ============ -->
+<section class="page" id="pro">
+<div class="win">
+  <div class="titlebar"><span class="dot" style="background:var(--red)"></span><span class="dot" style="background:var(--yellow)"></span><span class="dot" style="background:var(--green)"></span><span class="path">you@site: ~/professional</span>
+    <span class="tabs"><a href="#" data-go="home">~</a><a href="#" class="on">professional</a><a href="#" data-go="personal">personal</a><a href="#" data-go="game">games</a></span></div>
+  <div class="body">
+    <p class="prompt"><span class="u">you@site</span>:<span class="p">~/professional</span>$ <span class="cmd">whoami --verbose</span></p>
+    <div class="box">
+      <h3 class="c-pro">Your Name — Data Scientist</h3>
+      <div style="font-family:var(--sans);font-size:15px;color:#e6e6ef">Short 2–3 sentence professional summary. Focus areas: forecasting, experimentation, ML in production. Tools: Python, SQL, dbt, PyTorch.</div>
+    </div>
+    <div class="links">
+      <a class="btn" href="#"><i class="ti ti-brand-linkedin c-cy"></i>linkedin</a>
+      <a class="btn" href="#"><i class="ti ti-file-download c-gam"></i>resume.pdf</a>
+      <a class="btn" href="#"><i class="ti ti-brand-github"></i>github</a>
+      <a class="btn" href="#"><i class="ti ti-mail c-or"></i>email</a>
+    </div>
+
+    <p class="prompt"><span class="u">you@site</span>:<span class="p">~/professional</span>$ <span class="cmd">ls -lt articles/ | head</span></p>
+    <div class="muted" style="font-size:12px;margin:6px 0">filter: <span class="c-pro">[all]</span> ml · forecasting · sql · career</div>
+    <div class="cards">
+      <a class="card" href="#" data-go="article"><div class="thumb">cover image</div><div class="in"><div class="meta">2026-11-28 · 8 min read</div><div class="t">Feature stores without the hype</div><div class="ex">What a feature store actually buys you, and when a well-modeled table is enough.</div><div style="margin-top:8px"><span class="tag c-pro">ml</span><span class="tag c-cy">sql</span></div></div></a>
+      <a class="card" href="#" data-go="article"><div class="thumb">cover image</div><div class="in"><div class="meta">2026-10-14 · 12 min read</div><div class="t">Hierarchical forecasting in practice</div><div class="ex">Reconciling store-, region- and national-level forecasts so the numbers add up.</div><div style="margin-top:8px"><span class="tag c-or">forecasting</span></div></div></a>
+      <a class="card" href="#" data-go="article"><div class="thumb">cover image</div><div class="in"><div class="meta">2026-09-02 · 6 min read</div><div class="t">A/B tests your PM will believe</div><div class="ex">Pre-registration, CUPED, and the one chart that ends arguments.</div><div style="margin-top:8px"><span class="tag c-gam">experimentation</span></div></div></a>
+    </div>
+    <p class="hint">-- more -- (press <span class="c-or">j</span> for next page)</p>
+  </div>
+</div>
+</section>
+
+<!-- ============ ARTICLE ============ -->
+<section class="page" id="article">
+<div class="win">
+  <div class="titlebar"><span class="dot" style="background:var(--red)"></span><span class="dot" style="background:var(--yellow)"></span><span class="dot" style="background:var(--green)"></span><span class="path">you@site: ~/professional/articles — less feature-stores.md</span></div>
+  <div class="body">
+    <div class="article">
+      <p class="prompt"><span class="u">you@site</span>:<span class="p">~/professional/articles</span>$ <span class="cmd">cat feature-stores.md</span></p>
+      <div class="muted" style="font-size:12px">---<br>date: 2026-11-28 · read: 8 min · tags: [ml, sql]<br>---</div>
+      <h1 class="md-h">Feature stores without the hype</h1>
+      <p>Body text switches to a proportional sans for long-form readability, while headings, code and metadata stay monospace — the terminal feel without making essays tiring to read.</p>
+      <h2>The problem</h2>
+      <p>Paragraph copy at ~17px with a 720px measure. Inline <code class="c-pink" style="background:var(--bg-darker);padding:1px 5px;border-radius:3px">code</code> gets a subtle chip.</p>
+<pre><span class="k">import</span> pandas <span class="k">as</span> pd
+
+<span class="cm"># rolling 7-day spend per customer</span>
+<span class="v">features</span> = (
+    df.<span class="f">groupby</span>(<span class="s">"customer_id"</span>)[<span class="s">"amount"</span>]
+      .<span class="f">rolling</span>(<span class="s">"7D"</span>).<span class="f">sum</span>()
+)
+<span class="f">print</span>(features.<span class="f">shape</span>)  <span class="cm"># (</span><span class="n">48210</span><span class="cm">, </span><span class="n">1</span><span class="cm">)</span></pre>
+      <figure><div class="img">image block (uploaded via editor)</div><figcaption>fig 1 — caption text in comment color</figcaption></figure>
+      <figure><div class="video" style="margin:0"><i class="ti ti-player-play"></i>video embed block (YouTube / Vimeo)</div></figure>
+      <p class="muted" style="font-family:var(--mono);font-size:13px">(END) — <a href="#" data-go="pro">q to return</a> · ← prev · next →</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ============ PERSONAL ============ -->
+<section class="page" id="personal">
+<div class="win">
+  <div class="titlebar"><span class="dot" style="background:var(--red)"></span><span class="dot" style="background:var(--yellow)"></span><span class="dot" style="background:var(--green)"></span><span class="path">you@site: ~/personal</span>
+    <span class="tabs"><a href="#" data-go="home">~</a><a href="#" data-go="pro">professional</a><a href="#" class="on">personal</a><a href="#" data-go="game">games</a></span></div>
+  <div class="body">
+    <p class="prompt"><span class="u">you@site</span>:<span class="p">~/personal</span>$ <span class="cmd">tree -L 1</span></p>
+<pre style="margin:6px 0 18px;line-height:1.6">.
+├── <span class="c-per"><i class="ti ti-dice-5"></i> dnd/</span>        <span class="muted"># campaign recaps, DM notes, one-shots</span>
+├── <span class="c-cy"><i class="ti ti-code"></i> gamedev/</span>    <span class="muted"># devlogs, postmortems</span>
+└── <span class="c-gam"><i class="ti ti-device-gamepad-2"></i> games/</span>      <span class="muted"># downloads + feedback</span></pre>
+
+    <p class="prompt"><span class="u">you@site</span>:<span class="p">~/personal</span>$ <span class="cmd">ls games/</span></p>
+    <div class="cards" style="margin-bottom:24px">
+      <a class="card" href="#" data-go="game"><div class="thumb">game key art</div><div class="in"><div class="meta"><span class="c-gam">v0.4</span> · windows · mac · linux</div><div class="t">Project Name</div><div class="ex">One-line pitch for the game.</div><div style="margin-top:10px"><span class="btn primary" style="padding:4px 10px;font-size:12px"><i class="ti ti-download"></i>download</span></div></div></a>
+    </div>
+
+    <p class="prompt"><span class="u">you@site</span>:<span class="p">~/personal</span>$ <span class="cmd">ls -lt dnd/ gamedev/</span></p>
+    <div class="cards">
+      <a class="card" href="#" data-go="article"><div class="thumb">image</div><div class="in"><div class="meta"><span class="c-per">d&amp;d</span> · 2026-11-20</div><div class="t">Running horror one-shots that actually scare</div><div class="ex">Pacing, dread, and why you should never show the monster in act one.</div></div></a>
+      <a class="card" href="#" data-go="article"><div class="thumb">image</div><div class="in"><div class="meta"><span class="c-per">d&amp;d</span> · 2026-11-08</div><div class="t">Campaign recap: Cragmaw Castle</div><div class="ex">Session recap template + what the party did this time.</div></div></a>
+      <a class="card" href="#" data-go="article"><div class="thumb">gif</div><div class="in"><div class="meta"><span class="c-cy">gamedev</span> · 2026-11-02</div><div class="t">Devlog #12: controller support</div><div class="ex">Input remapping, dead zones, and one very annoying bug.</div></div></a>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ============ GAME PAGE ============ -->
+<section class="page" id="game">
+<div class="win">
+  <div class="titlebar"><span class="dot" style="background:var(--red)"></span><span class="dot" style="background:var(--yellow)"></span><span class="dot" style="background:var(--green)"></span><span class="path">you@site: ~/games/project-name</span>
+    <span class="tabs"><a href="#" data-go="home">~</a><a href="#" data-go="pro">professional</a><a href="#" data-go="personal">personal</a><a href="#" class="on">games</a></span></div>
+  <div class="body">
+    <p class="prompt"><span class="u">you@site</span>:<span class="p">~/games/project-name</span>$ <span class="cmd">cat README.md</span></p>
+    <h1 class="hello" style="color:var(--green);font-size:30px">Project Name</h1>
+    <div class="muted">v0.4.0 · released 2026-11-02 · genre: roguelite · engine: Godot</div>
+
+    <p class="prompt" style="margin-top:18px"><span class="u">you@site</span>:<span class="p">~/games/project-name</span>$ <span class="cmd">mpv trailer.mp4</span></p>
+    <div class="video"><i class="ti ti-player-play"></i>trailer embed (YouTube / Vimeo / Cloudflare Stream)</div>
+    <p style="font-family:var(--sans);font-size:16px;color:#e6e6ef;max-width:720px">Short description of the game, features list, controls, and known issues. Screenshots gallery below the fold.</p>
+
+    <p class="prompt"><span class="u">you@site</span>:<span class="p">~/games/project-name</span>$ <span class="cmd">ls releases/</span></p>
+    <div class="dl">
+      <a href="#"><i class="ti ti-brand-windows"></i><span>windows-x64.zip<small>212 MB · sha256 ab3f…</small></span></a>
+      <a href="#"><i class="ti ti-brand-apple"></i><span>macos-universal.dmg<small>230 MB</small></span></a>
+      <a href="#"><i class="ti ti-brand-ubuntu"></i><span>linux-x86_64.tar.gz<small>205 MB</small></span></a>
+      <a href="#"><i class="ti ti-external-link"></i><span>itch.io page<small>all builds + changelog</small></span></a>
+    </div>
+
+    <p class="prompt"><span class="u">you@site</span>:<span class="p">~/games/project-name</span>$ <span class="cmd">./feedback --interactive</span></p>
+    <form class="fb" onsubmit="event.preventDefault();this.querySelector('.ok').hidden=false">
+      <div><label for="n">name (optional)</label><input id="n" placeholder="anonymous"></div>
+      <div><label for="e">email (optional, for replies)</label><input id="e" type="email" placeholder="you@example.com"></div>
+      <div><label>rating</label><div class="stars" aria-label="Rating"><i class="ti ti-star"></i><i class="ti ti-star"></i><i class="ti ti-star"></i><i class="ti ti-star"></i><i class="ti ti-star"></i></div></div>
+      <div><label for="t">type</label><select id="t"><option>general feedback</option><option>bug report</option><option>feature idea</option></select></div>
+      <div><label for="m">message</label><textarea id="m" rows="5" placeholder="what worked, what didn't, what broke…"></textarea></div>
+      <div><label for="v">version</label><input id="v" value="v0.4.0"></div>
+      <div><button class="btn primary" type="submit"><i class="ti ti-send"></i>submit</button></div>
+      <div class="ok c-gam" hidden>✓ feedback sent. exit code 0. thanks!</div>
+    </form>
+  </div>
+</div>
+</section>
+
+<!-- ============ EDITOR ============ -->
+<section class="page" id="editor">
+<div class="win">
+  <div class="titlebar"><span class="dot" style="background:var(--red)"></span><span class="dot" style="background:var(--yellow)"></span><span class="dot" style="background:var(--green)"></span><span class="path">/admin — vim articles/new-draft.mdx</span></div>
+  <div class="editor">
+    <aside>
+      <div class="muted" style="margin-bottom:6px">EXPLORER</div>
+      <div>▾ professional/articles</div>
+      <div style="padding-left:18px">feature-stores.mdx</div>
+      <div class="on" style="padding-left:18px">new-draft.mdx ●</div>
+      <div>▸ personal/dnd</div>
+      <div>▸ personal/gamedev</div>
+      <div>▸ games</div>
+      <div style="margin-top:14px" class="muted">ASSETS</div>
+      <div>▸ images/</div>
+    </aside>
+    <div>
+      <div class="toolbar">
+        <button title="Bold"><b>B</b></button><button title="Italic"><i>I</i></button><button>H1</button><button>H2</button>
+        <button title="Code"><i class="ti ti-code"></i></button><button title="Image"><i class="ti ti-photo"></i></button><button title="Video"><i class="ti ti-movie"></i></button><button title="Link"><i class="ti ti-link"></i></button>
+        <span class="sp"></span>
+        <button class="c-cy">preview</button><button class="c-or">save draft</button><button class="c-gam">:wq publish</button>
+      </div>
+      <div class="ed-body">
+        <div class="muted" style="font-size:12px;margin-bottom:10px">section: <span class="c-pro">professional</span> · tags: ml, sql · cover: <span class="c-cy">upload…</span> · status: draft</div>
+        <input class="ttl" value="Untitled article">
+        <p>Start writing… rich text with markdown shortcuts (<span class="c-or">#</span>, <span class="c-or">**</span>, <span class="c-or">```</span>). Paste images directly; they upload to <span class="c-cy">/public/images</span>.</p>
+        <div class="block-hint"><span><i class="ti ti-plus"></i> insert block:</span><span><i class="ti ti-photo"></i> image</span><span><i class="ti ti-movie"></i> video</span><span><i class="ti ti-code"></i> code</span><span><i class="ti ti-quote"></i> callout</span><span><i class="ti ti-chart-bar"></i> chart</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="statusbar"><span>-- INSERT --</span><span>new-draft.mdx</span><span style="margin-left:auto">mdx · 312 words · autosaved</span></div>
+</div>
+</section>
+
+<script>
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id===id));document.querySelectorAll('.mock-nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===id));window.scrollTo(0,0)}
+document.querySelectorAll('.mock-nav button').forEach(b=>b.onclick=()=>go(b.dataset.p));
+document.querySelectorAll('[data-go]').forEach(a=>a.onclick=e=>{e.preventDefault();go(a.dataset.go)});
+</script>
+</body>
+</html>

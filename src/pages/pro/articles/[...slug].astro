@@ -1,0 +1,12 @@
+---
+import { BaseLayout, PageHeader, Stub } from '../../../theme';
+
+export function getStaticPaths() {
+  return [{ params: { slug: 'example' } }];
+}
+const { slug } = Astro.params;
+---
+<BaseLayout title={`Article: ${slug}`} section="pro">
+  <PageHeader eyebrow="article" title={`Article: ${slug}`} lede="Data science article layout." />
+  <Stub phase={2}>Rendered from the articles collection.</Stub>
+</BaseLayout>

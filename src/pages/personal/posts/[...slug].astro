@@ -1,0 +1,12 @@
+---
+import { BaseLayout, PageHeader, Stub } from '../../../theme';
+
+export function getStaticPaths() {
+  return [{ params: { slug: 'example' } }];
+}
+const { slug } = Astro.params;
+---
+<BaseLayout title={`Post: ${slug}`} section="personal">
+  <PageHeader eyebrow="post" title={`Post: ${slug}`} lede="Hobby article layout (D&D / gamedev)." />
+  <Stub phase={2}>Rendered from the posts collection.</Stub>
+</BaseLayout>

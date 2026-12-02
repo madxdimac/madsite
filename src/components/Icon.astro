@@ -1,0 +1,15 @@
+---
+// Theme-agnostic icon. Decorative by default; pass `label` when the icon
+// carries meaning on its own.
+import { Icon as AstroIcon } from 'astro-icon/components';
+
+interface Props {
+  name: string;
+  label?: string;
+  class?: string;
+}
+const { name, label, class: className } = Astro.props;
+---
+{label
+  ? <AstroIcon name={name} class={className} title={label} role="img" />
+  : <AstroIcon name={name} class={className} aria-hidden="true" />}

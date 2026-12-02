@@ -1,0 +1,81 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
+import '../../styles/tokens.css';
+import '../../styles/base.css';
+import './minimal.css';
+
+import Icon from '../../components/Icon.astro';
+import { url } from '../../lib/url';
+import { site, nav, type Section } from '../../site.config';
+
+interface Props {
+  title?: string;
+  description?: string;
+  section?: Section;
+}
+
+const { title, description = site.description, section = 'home' } = Astro.props;
+const pageTitle = title ? `${title} · ${site.name}` : site.name;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const year = new Date().getFullYear();
+
+const social = [
+  { href: site.links.linkedin, label: 'LinkedIn', icon: 'tabler:brand-linkedin' },
+  { href: site.links.github, label: 'GitHub', icon: 'tabler:brand-github' },
+  { href: site.links.itch, label: 'itch.io', icon: 'tabler:device-gamepad-2' },
+].filter((s) => s.href);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <link rel="alternate" type="application/rss+xml" title={site.name} href={url('/rss.xml')} />
+    <meta name="generator" content={Astro.generator} />
+  </head>
+  <body data-section={section}>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="top">
+      <div class="wrap">
+        <a href={url('/')} class="brand" aria-label={`${site.name}, home`}>
+          <span class="mark" aria-hidden="true">{site.initials}</span>
+          <span class="name">{site.name}</span>
+        </a>
+        <nav class="navl" aria-label="Main">
+          {nav.map((item) => (
+            <a href={url(item.href)} aria-current={section === item.id ? 'page' : undefined}>
+              <Icon name={item.icon} />
+              <span>{item.label}</span>
+            </a>
+          ))}
+        </nav>
+        <a href={url('/rss.xml')} class="iconbtn" aria-label="RSS feed">
+          <Icon name="tabler:rss" />
+        </a>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="foot">
+      <div class="wrap">
+        <span class="mono">© {year} {site.name} · built with Astro · dracula</span>
+        <span class="soc">
+          {social.map((s) => (
+            <a class="iconbtn" href={s.href} aria-label={s.label} rel="me"><Icon name={s.icon} /></a>
+          ))}
+          <a class="iconbtn" href={url('/rss.xml')} aria-label="RSS feed"><Icon name="tabler:rss" /></a>
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+---
+import { BaseLayout, PageHeader, Stub } from '../../theme';
+import { url } from '../../lib/url';
+---
+<BaseLayout title="Professional" section="pro" description="Résumé, links and data science writing.">
+  <PageHeader eyebrow="professional" title="Data Scientist at Company." lede="Summary, résumé, LinkedIn and data science articles." />
+  <Stub phase={2}>
+    Profile panel, skill bars and article cards. Sample article:
+    <a href={url('/pro/articles/example/')}>example article →</a>
+  </Stub>
+</BaseLayout>
