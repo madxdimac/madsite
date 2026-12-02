@@ -37,7 +37,7 @@ Design: **Dracula palette**, with three candidate aesthetics that are all mocked
 | Language | TypeScript | `strict: true` |
 | Content | Markdown/MDX in `src/content/` | Typed with Zod schemas via `astro:content` |
 | CMS / editor | **Keystatic**, local mode only | `/keystatic` admin UI available in `astro dev` only; never part of the production build (§5) |
-| Keystatic deps | `@keystatic/core`, `@keystatic/astro`, `@astrojs/react`, `@astrojs/markdoc` | Required by Keystatic's admin UI; React is used only by the admin, not by public pages |
+| Keystatic deps | `@keystatic/core`, `@keystatic/astro`, `@astrojs/react`, `react`, `react-dom` | Required by Keystatic's admin UI; React is used only by the admin, not by public pages |
 | Styling | Plain CSS with custom properties (no Tailwind) | Tokens in `src/styles/tokens.css` (start from `mockups/tokens.css`) |
 | Fonts | JetBrains Mono (mono), Inter (prose) | Self-host via `@fontsource/*`, not Google Fonts CDN |
 | Icons | Tabler Icons (`@tabler/icons-webfont` or `astro-icon`) | Nerd Font glyphs optional for the `ls` listings |
@@ -160,6 +160,8 @@ Drafts (`draft: true`) are excluded from production builds and RSS feeds but are
 - Body field: Keystatic's `fields.mdx` rich-text editor with image upload (stored to `src/assets/images/<collection>/<slug>/`) and **custom component blocks** for `Video`, `Callout`, and `Figure`, so videos are inserted from a toolbar button and nobody has to hand-write MDX.
 - Storage: `local` only. The editor writes files into the working copy.
 - **Keep it out of the production build.** Keystatic's admin and API routes render on demand, which a static build without an adapter can't do. In `astro.config.mjs`, register the `keystatic()` integration (and `@astrojs/react` / `@astrojs/markdoc` if they're only needed by it) only when running the dev server, for example by checking the Astro command or an env var. `npm run build` must succeed with no adapter.
+- **Base path:** Keystatic hard-codes `/keystatic` and `/api/keystatic`, so `astro dev` runs with base `/` while builds use `/madsite`. Use `npm run preview` to check base-path URLs.
+- **No Markdoc:** bodies use `fields.mdx`, so `@astrojs/markdoc` isn't installed.
 - **Publishing workflow:** `npm run dev` → write in `/keystatic` → review the changed files → `git commit` and `git push` → GitHub Actions builds and deploys to Pages. Document this in `README.md`.
 - No admin auth is needed, because the admin never exists on the public site.
 - The terminal mockup's `/admin editor` page shows the *intended feel*. Restyling Keystatic's UI is **out of scope for v1**.

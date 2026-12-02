@@ -1,0 +1,216 @@
+// Keystatic CMS (PLAN.md §5): local mode only, available in `npm run dev` at
+// /madsite/keystatic. It edits the files in src/content/; publish by committing
+// and pushing. Field names here must match src/content.config.ts.
+import { config, collection, singleton, fields } from '@keystatic/core';
+import { block, wrapper } from '@keystatic/core/content-components';
+
+type ImageCollection = 'articles' | 'posts' | 'games';
+
+/** Images live in src/assets/images/<collection>/ and are referenced relative to the MDX file. */
+const imageDir = (c: ImageCollection) => ({
+  directory: `src/assets/images/${c}`,
+  publicPath: `../../assets/images/${c}/`,
+});
+
+/** MDX body with the site's custom blocks (src/components/mdx.ts). */
+const body = (c: ImageCollection) =>
+  fields.mdx({
+    label: 'Content',
+    extension: 'mdx',
+    options: { image: imageDir(c) },
+    components: {
+      Figure: block({
+        label: 'Figure',
+        description: 'An image with a caption',
+        schema: {
+          src: fields.image({ label: 'Image', ...imageDir(c), validation: { isRequired: true } }),
+          alt: fields.text({ label: 'Alt text', description: 'Describe the image for screen readers' }),
+          caption: fields.text({ label: 'Caption' }),
+        },
+      }),
+      Video: block({
+        label: 'Video',
+        description: 'YouTube or Vimeo embed (loads on click)',
+        schema: {
+          provider: fields.select({
+            label: 'Provider',
+            options: [
+              { label: 'YouTube', value: 'youtube' },
+              { label: 'Vimeo', value: 'vimeo' },
+            ],
+            defaultValue: 'youtube',
+          }),
+          id: fields.text({ label: 'Video ID', description: 'e.g. aqz-KE-bpKQ from youtube.com/watch?v=aqz-KE-bpKQ' }),
+          title: fields.text({ label: 'Title' }),
+        },
+      }),
+      Callout: wrapper({
+        label: 'Callout',
+        schema: {
+          type: fields.select({
+            label: 'Type',
+            options: [
+              { label: 'Note', value: 'note' },
+              { label: 'Tip', value: 'tip' },
+              { label: 'Warning', value: 'warn' },
+            ],
+            defaultValue: 'note',
+          }),
+        },
+      }),
+    },
+  });
+
+const common = (c: ImageCollection) => ({
+  title: fields.slug({ name: { label: 'Title' } }),
+  description: fields.text({ label: 'Description', description: 'Shown on cards and as the meta description', multiline: true }),
+  date: fields.date({ label: 'Date', defaultValue: { kind: 'today' }, validation: { isRequired: true } }),
+  updated: fields.date({ label: 'Updated' }),
+  cover: fields.image({ label: 'Cover image', description: 'Optional. Articles without one get generated cover art.', ...imageDir(c) }),
+  coverAlt: fields.text({ label: 'Cover alt text' }),
+  draft: fields.checkbox({ label: 'Draft', description: 'Hidden from the live site; still visible in npm run dev', defaultValue: false }),
+});
+
+export default config({
+  storage: { kind: 'local' },
+  ui: {
+    brand: { name: 'madsite' },
+    navigation: {
+      Writing: ['articles', 'posts'],
+      Games: ['games'],
+      Site: ['profile'],
+    },
+  },
+  collections: {
+    articles: collection({
+      label: 'Articles (professional)',
+      path: 'src/content/articles/*',
+      slugField: 'title',
+      entryLayout: 'content',
+      format: { contentField: 'content' },
+      columns: ['title', 'date'],
+      schema: {
+        ...common('articles'),
+        tags: fields.array(fields.text({ label: 'Tag' }), {
+          label: 'Tags',
+          itemLabel: (props) => props.value,
+        }),
+        content: body('articles'),
+      },
+    }),
+
+    posts: collection({
+      label: 'Posts (personal)',
+      path: 'src/content/posts/*',
+      slugField: 'title',
+      entryLayout: 'content',
+      format: { contentField: 'content' },
+      columns: ['title', 'date'],
+      schema: {
+        ...common('posts'),
+        topic: fields.select({
+          label: 'Topic',
+          options: [
+            { label: 'D&D', value: 'dnd' },
+            { label: 'Game dev', value: 'gamedev' },
+            { label: 'Other', value: 'other' },
+          ],
+          defaultValue: 'dnd',
+        }),
+        series: fields.text({ label: 'Series', description: 'Optional, e.g. cragmaw-campaign' }),
+        content: body('posts'),
+      },
+    }),
+
+    games: collection({
+      label: 'Games',
+      path: 'src/content/games/*',
+      slugField: 'title',
+      entryLayout: 'content',
+      format: { contentField: 'content' },
+      columns: ['title', 'version'],
+      schema: {
+        title: fields.slug({ name: { label: 'Title' } }),
+        tagline: fields.text({ label: 'Tagline' }),
+        version: fields.text({ label: 'Version', defaultValue: '0.1.0' }),
+        releaseDate: fields.date({ label: 'Release date', defaultValue: { kind: 'today' }, validation: { isRequired: true } }),
+        genre: fields.text({ label: 'Genre' }),
+        engine: fields.text({ label: 'Engine' }),
+        playtime: fields.text({ label: 'Playtime', description: 'e.g. ~2 hrs' }),
+        keyArt: fields.image({ label: 'Key art', ...imageDir('games'), validation: { isRequired: true } }),
+        keyArtAlt: fields.text({ label: 'Key art alt text' }),
+        trailer: fields.object(
+          {
+            provider: fields.select({
+              label: 'Provider',
+              options: [
+                { label: 'YouTube', value: 'youtube' },
+                { label: 'Vimeo', value: 'vimeo' },
+              ],
+              defaultValue: 'youtube',
+            }),
+            id: fields.text({ label: 'Video ID' }),
+          },
+          { label: 'Trailer' },
+        ),
+        screenshots: fields.array(fields.image({ label: 'Screenshot', ...imageDir('games') }), {
+          label: 'Screenshots',
+        }),
+        downloads: fields.array(
+          fields.object({
+            platform: fields.select({
+              label: 'Platform',
+              options: [
+                { label: 'Windows', value: 'windows' },
+                { label: 'macOS', value: 'macos' },
+                { label: 'Linux', value: 'linux' },
+                { label: 'Web', value: 'web' },
+                { label: 'Other', value: 'other' },
+              ],
+              defaultValue: 'windows',
+            }),
+            label: fields.text({ label: 'Label', description: 'e.g. Windows' }),
+            url: fields.url({ label: 'URL', validation: { isRequired: true } }),
+            size: fields.text({ label: 'Details', description: 'e.g. x64 · .zip · 212 MB' }),
+            sha256: fields.text({ label: 'SHA-256 (optional)' }),
+          }),
+          { label: 'Downloads', itemLabel: (props) => props.fields.label.value || props.fields.platform.value },
+        ),
+        itchUrl: fields.url({ label: 'itch.io page' }),
+        feedbackEnabled: fields.checkbox({ label: 'Show feedback form', defaultValue: true }),
+        draft: fields.checkbox({ label: 'Draft', defaultValue: false }),
+        content: body('games'),
+      },
+    }),
+  },
+
+  singletons: {
+    profile: singleton({
+      label: 'Profile',
+      path: 'src/content/site/profile',
+      format: { data: 'yaml' },
+      schema: {
+        name: fields.text({ label: 'Name' }),
+        initials: fields.text({ label: 'Initials', description: 'Up to 3 letters, shown in the logo' }),
+        role: fields.text({ label: 'Role' }),
+        headline: fields.text({ label: 'Headline', description: 'Big heading on the Professional page' }),
+        location: fields.text({ label: 'Location' }),
+        summary: fields.text({ label: 'Summary', multiline: true }),
+        stack: fields.text({ label: 'Stack', description: 'e.g. Python · SQL · dbt' }),
+        openTo: fields.array(fields.text({ label: 'Item' }), { label: 'Open to', itemLabel: (p) => p.value }),
+        linkedinUrl: fields.url({ label: 'LinkedIn URL' }),
+        githubUrl: fields.url({ label: 'GitHub URL' }),
+        itchUrl: fields.url({ label: 'itch.io URL' }),
+        email: fields.text({ label: 'Email', description: 'Leave empty to hide the Email button' }),
+        resumePath: fields.text({ label: 'Résumé path', defaultValue: '/resume.pdf', description: 'A file in public/' }),
+        skills: fields.array(
+          fields.object({
+            name: fields.text({ label: 'Skill' }),
+            level: fields.number({ label: 'Level (0–1)', step: 0.05, validation: { min: 0, max: 1 } }),
+          }),
+          { label: 'Skills', itemLabel: (p) => `${p.fields.name.value} · ${p.fields.level.value ?? ''}` },
+        ),
+      },
+    }),
+  },
+});

@@ -14,9 +14,9 @@ The full spec is in [`PLAN.md`](PLAN.md); visual references are in [`mockups/`](
 | Command | What it does |
 |---|---|
 | `npm install` | Install dependencies |
-| `npm run dev` | Dev server at `http://localhost:4321/madsite/` |
+| `npm run dev` | Dev server at `http://localhost:4321/`, with the editor at `/keystatic` |
 | `npm run build` | Build the static site into `dist/` |
-| `npm run preview` | Serve `dist/` locally to check a production build |
+| `npm run preview` | Serve `dist/` at `http://localhost:4321/madsite/` to check a production build |
 
 ## Deploying
 
@@ -45,9 +45,22 @@ also add `public/CNAME`.
 | `src/site.config.ts` | Site description and nav |
 | `public/` | Static files: favicon, `resume.pdf` (placeholder) |
 
-## Writing content
+## Writing and publishing
 
-Until the editor arrives (Phase 4), add an `.mdx` file:
+1. `npm run dev`, then open **http://localhost:4321/keystatic**.
+2. Write or edit articles, posts, games and your profile. Use the toolbar's image button
+   for inline images, and the **+** menu for Figure, Video and Callout blocks.
+   Images are saved under `src/assets/images/<collection>/<slug>/`.
+3. Press **Save**. Keystatic writes the files into `src/content/` (nothing is published yet).
+4. Check the page at http://localhost:4321/, then commit and push:
+   `git add -A && git commit -m "New post" && git push`
+5. GitHub Actions builds and deploys; the change is live in about a minute.
+
+The editor exists only on your machine; it is never part of the live site.
+The dev server runs without the `/madsite` base path because Keystatic doesn't
+support one; `npm run preview` checks the real paths.
+
+You can also edit the files directly:
 
 - Articles: `src/content/articles/<slug>.mdx` (frontmatter: title, description, date, tags)
 - Posts: `src/content/posts/<slug>.mdx` (title, description, date, topic: dnd | gamedev | other)

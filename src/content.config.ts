@@ -2,7 +2,11 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-// Schemas follow PLAN.md §4.
+// Schemas follow PLAN.md §4. Keystatic (keystatic.config.ts) writes these files,
+// and writes `null` or "" for optional fields left blank, so optional fields go
+// through opt(), which treats both as missing.
+const opt = <T extends z.ZodType>(schema: T) =>
+  z.preprocess((v) => (v === null || v === '' ? undefined : v), schema.optional());
 
 const articles = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/articles' }),
@@ -11,12 +15,12 @@ const articles = defineCollection({
       title: z.string(),
       description: z.string(),
       date: z.coerce.date(),
-      updated: z.coerce.date().optional(),
+      updated: opt(z.coerce.date()),
       tags: z.array(z.string()).default([]),
-      cover: image().optional(),
-      coverAlt: z.string().optional(),
+      cover: opt(image()),
+      coverAlt: opt(z.string()),
       draft: z.boolean().default(false),
-      readingTime: z.number().int().positive().optional(),
+      readingTime: opt(z.number().int().positive()),
     }),
 });
 
@@ -27,13 +31,13 @@ const posts = defineCollection({
       title: z.string(),
       description: z.string(),
       date: z.coerce.date(),
-      updated: z.coerce.date().optional(),
-      cover: image().optional(),
-      coverAlt: z.string().optional(),
+      updated: opt(z.coerce.date()),
+      cover: opt(image()),
+      coverAlt: opt(z.string()),
       draft: z.boolean().default(false),
       topic: z.enum(['dnd', 'gamedev', 'other']),
-      series: z.string().optional(),
-      readingTime: z.number().int().positive().optional(),
+      series: opt(z.string()),
+      readingTime: opt(z.number().int().positive()),
     }),
 });
 
@@ -45,26 +49,26 @@ const games = defineCollection({
       tagline: z.string(),
       version: z.string(),
       releaseDate: z.coerce.date(),
-      genre: z.string().optional(),
-      engine: z.string().optional(),
-      playtime: z.string().optional(),
+      genre: opt(z.string()),
+      engine: opt(z.string()),
+      playtime: opt(z.string()),
       keyArt: image(),
-      keyArtAlt: z.string().default(''),
+      keyArtAlt: z.string().nullish().transform((v) => v ?? ''),
       trailer: z.object({
         provider: z.enum(['youtube', 'vimeo']),
         id: z.string(),
       }),
-      screenshots: z.array(image()).optional(),
+      screenshots: opt(z.array(image())),
       downloads: z.array(
         z.object({
           platform: z.enum(['windows', 'macos', 'linux', 'web', 'other']),
           label: z.string(),
           url: z.url(),
-          size: z.string().optional(),
-          sha256: z.string().optional(),
+          size: opt(z.string()),
+          sha256: opt(z.string()),
         }),
       ),
-      itchUrl: z.url().optional(),
+      itchUrl: opt(z.url()),
       feedbackEnabled: z.boolean().default(true),
       draft: z.boolean().default(false),
     }),
@@ -78,14 +82,14 @@ const site = defineCollection({
     initials: z.string().max(3),
     role: z.string(),
     headline: z.string(),
-    location: z.string().optional(),
+    location: opt(z.string()),
     summary: z.string(),
-    stack: z.string().optional(),
+    stack: opt(z.string()),
     openTo: z.array(z.string()).default([]),
-    linkedinUrl: z.url().optional(),
-    githubUrl: z.url().optional(),
-    itchUrl: z.url().optional(),
-    email: z.email().optional(),
+    linkedinUrl: opt(z.url()),
+    githubUrl: opt(z.url()),
+    itchUrl: opt(z.url()),
+    email: opt(z.email()),
     resumePath: z.string().default('/resume.pdf'),
     skills: z.array(z.object({ name: z.string(), level: z.number().min(0).max(1) })).default([]),
   }),
