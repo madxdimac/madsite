@@ -36,7 +36,23 @@ also add `public/CNAME`.
 | `src/pages/` | Routes (theme-agnostic) |
 | `src/theme.ts` | Picks the active theme; pages import layouts from here |
 | `src/themes/minimal/` | Minimal theme: layout, page header, styles |
-| `src/components/` | Theme-agnostic components (`Icon`) |
-| `src/styles/` | `tokens.css` (Dracula variables) and `base.css` |
-| `src/site.config.ts` | Placeholder name, links and nav (moves to content in Phase 2) |
+| `src/components/` | Theme-agnostic components: `Icon`, and the MDX blocks `Figure`, `Video`, `Callout` |
+| `src/styles/` | `tokens.css` (Dracula variables), `base.css`, `prose.css` (article text and MDX blocks) |
+| `src/content/` | Articles, posts, games (MDX) and `site/profile.yaml` (your name, links, skills) |
+| `src/content.config.ts` | Content schemas |
+| `src/assets/images/` | Images used by content (optimized at build) |
+| `src/lib/` | Content helpers (drafts, sorting, reading time), tags, URLs, RSS |
+| `src/site.config.ts` | Site description and nav |
 | `public/` | Static files: favicon, `resume.pdf` (placeholder) |
+
+## Writing content
+
+Until the editor arrives (Phase 4), add an `.mdx` file:
+
+- Articles: `src/content/articles/<slug>.mdx` (frontmatter: title, description, date, tags)
+- Posts: `src/content/posts/<slug>.mdx` (title, description, date, topic: dnd | gamedev | other)
+- Games: `src/content/games/<slug>.mdx` (see `src/content.config.ts`)
+
+Set `draft: true` to keep an entry out of the production build; it still shows in `npm run dev`.
+Inside a body you can use `<Figure src alt caption />`, `<Video provider="youtube" id="…" title="…" />`
+and `<Callout type="note|tip|warn">…</Callout>` without importing them.

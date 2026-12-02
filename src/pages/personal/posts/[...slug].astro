@@ -1,12 +1,44 @@
 ---
-import { BaseLayout, PageHeader, Stub } from '../../../theme';
+import { render } from 'astro:content';
+import { ArticleLayout } from '../../../theme';
+import { mdxComponents } from '../../../components/mdx';
+import { url } from '../../../lib/url';
+import { getPosts, postHref, readingTime, neighbours, type Post } from '../../../lib/content';
+import { topicMeta } from '../../../lib/tags';
 
-export function getStaticPaths() {
-  return [{ params: { slug: 'example' } }];
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post, ...neighbours(posts, post.id) },
+  }));
 }
-const { slug } = Astro.params;
+
+interface Props { post: Post; prev?: Post; next?: Post }
+const { post, prev, next } = Astro.props;
+const { Content, headings } = await render(post);
+const topic = topicMeta(post.data.topic);
+const link = (p?: Post) => p && { href: postHref(p), title: p.data.title };
+const tags = [
+  { label: topic.label, color: topic.color, icon: topic.icon },
+  ...(post.data.series ? [{ label: post.data.series, color: 'muted' as const, icon: 'tabler:list-numbers' }] : []),
+];
 ---
-<BaseLayout title={`Post: ${slug}`} section="personal">
-  <PageHeader eyebrow="post" title={`Post: ${slug}`} lede="Hobby article layout (D&D / gamedev)." />
-  <Stub phase={2}>Rendered from the posts collection.</Stub>
-</BaseLayout>
+<ArticleLayout
+  title={post.data.title}
+  description={post.data.description}
+  date={post.data.date}
+  updated={post.data.updated}
+  readingTime={readingTime(post)}
+  tags={tags}
+  headings={headings}
+  section="personal"
+  back={{ href: url('/personal/'), label: 'Personal' }}
+  prev={link(prev)}
+  next={link(next)}
+  cover={post.data.cover}
+  coverAlt={post.data.coverAlt}
+  draft={post.data.draft}
+>
+  <Content components={mdxComponents} />
+</ArticleLayout>

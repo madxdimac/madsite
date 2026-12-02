@@ -1,0 +1,144 @@
+---
+// Long-form layout for articles and posts: editorial column, byline,
+// sticky "on this page" TOC on wide screens, prev/next cards.
+import type { MarkdownHeading } from 'astro';
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import BaseLayout from './BaseLayout.astro';
+import Chip from './Chip.astro';
+import Icon from '../../components/Icon.astro';
+import { getProfile, isoDate } from '../../lib/content';
+import type { TokenColor } from '../../lib/tags';
+import type { Section } from '../../site.config';
+
+interface Link { href: string; title: string }
+interface Props {
+  title: string;
+  description: string;
+  date: Date;
+  updated?: Date;
+  readingTime: number;
+  tags: { label: string; color: TokenColor; icon?: string }[];
+  headings: MarkdownHeading[];
+  section: Section;
+  back: { href: string; label: string };
+  prev?: Link;
+  next?: Link;
+  cover?: ImageMetadata;
+  coverAlt?: string;
+  draft?: boolean;
+}
+const p = Astro.props;
+const profile = await getProfile();
+const toc = p.headings.filter((h) => h.depth === 2);
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const shareLinkedIn = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(pageUrl)}`;
+---
+<BaseLayout title={p.title} description={p.description} section={p.section}>
+  <meta slot="head" property="og:type" content="article" />
+  <div class="wrap">
+    <div class="artgrid">
+      <div></div>
+      <article class="art">
+        <a href={p.back.href} class="back"><Icon name="tabler:arrow-left" />{p.back.label}</a>
+        <div class="tags">
+          {p.draft && <span class="chip c-orange">draft</span>}
+          {p.tags.map((t) => <Chip {...t} />)}
+        </div>
+        <h1>{p.title}</h1>
+        <div class="byline">
+          <span class="av" aria-hidden="true"></span>
+          <div>
+            <div class="by-name">{profile.name}</div>
+            <div class="mono by-meta">
+              <time datetime={p.date.toISOString()}>{isoDate(p.date)}</time> · {p.readingTime} min read
+              {p.updated && <> · updated <time datetime={p.updated.toISOString()}>{isoDate(p.updated)}</time></>}
+            </div>
+          </div>
+          <span class="share">
+            <a class="iconbtn" href={shareLinkedIn} aria-label="Share on LinkedIn" target="_blank" rel="noopener"><Icon name="tabler:brand-linkedin" /></a>
+            <button class="iconbtn" type="button" data-copy-link aria-label="Copy link" hidden><Icon name="tabler:link" /></button>
+          </span>
+        </div>
+        {p.cover && (
+          <Image src={p.cover} alt={p.coverAlt ?? ''} class="art-cover" widths={[700, 1400]} sizes="(min-width: 760px) 700px, 100vw" loading="eager" />
+        )}
+        <div class="prose art-body">
+          <slot />
+        </div>
+        {(p.prev || p.next) && (
+          <nav class="prevnext" aria-label="More writing">
+            {p.prev ? <a href={p.prev.href} class="panel"><span class="dim mono">← previous</span><span class="pn-t">{p.prev.title}</span></a> : <span></span>}
+            {p.next && <a href={p.next.href} class="panel next"><span class="dim mono">next →</span><span class="pn-t">{p.next.title}</span></a>}
+          </nav>
+        )}
+      </article>
+      <aside>
+        {toc.length > 1 && (
+          <nav class="toc" aria-label="On this page">
+            <p class="eyebrow">on this page</p>
+            {toc.map((h) => <a href={`#${h.slug}`} data-toc={h.slug}>{h.text}</a>)}
+          </nav>
+        )}
+      </aside>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  // Code blocks: language label and copy button.
+  for (const pre of document.querySelectorAll<HTMLPreElement>('.art-body pre')) {
+    const wrap = document.createElement('div');
+    wrap.className = 'code-block';
+    pre.replaceWith(wrap);
+    wrap.append(pre);
+    const lang = pre.dataset.language;
+    if (lang && lang !== 'plaintext' && lang !== 'text') {
+      const label = document.createElement('span');
+      label.className = 'code-block__lang';
+      label.textContent = lang;
+      wrap.append(label);
+    }
+    const copy = document.createElement('button');
+    copy.type = 'button';
+    copy.className = 'code-block__copy';
+    copy.textContent = 'copy';
+    copy.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(pre.innerText);
+      copy.textContent = 'copied';
+      setTimeout(() => (copy.textContent = 'copy'), 1500);
+    });
+    wrap.append(copy);
+  }
+
+  // Copy-link button.
+  const copyLink = document.querySelector<HTMLButtonElement>('[data-copy-link]');
+  if (copyLink && navigator.clipboard) {
+    copyLink.hidden = false;
+    copyLink.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(location.href.split('#')[0]);
+      copyLink.setAttribute('aria-label', 'Link copied');
+    });
+  }
+
+  // Highlight the TOC entry for the section in view.
+  const links = new Map(
+    [...document.querySelectorAll<HTMLAnchorElement>('[data-toc]')].map((a) => [a.dataset.toc!, a]),
+  );
+  if (links.size) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          for (const a of links.values()) a.removeAttribute('aria-current');
+          links.get(e.target.id)?.setAttribute('aria-current', 'true');
+        }
+      },
+      { rootMargin: '-80px 0px -70% 0px' },
+    );
+    for (const id of links.keys()) {
+      const h = document.getElementById(id);
+      if (h) observer.observe(h);
+    }
+  }
+</script>

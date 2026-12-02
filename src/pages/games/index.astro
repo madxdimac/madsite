@@ -1,10 +1,7 @@
 ---
-import { BaseLayout, PageHeader, Stub } from '../../theme';
-import { url } from '../../lib/url';
+import { GamesPage } from '../../theme';
+import { getGames } from '../../lib/content';
+
+const games = await getGames();
 ---
-<BaseLayout title="Games" section="games" description="Games to play, with downloads and a feedback form.">
-  <PageHeader eyebrow="games" title="Games." lede="Play my games and tell me what broke." />
-  <Stub phase={3}>
-    Game index. Sample game: <a href={url('/games/example/')}>example game →</a>
-  </Stub>
-</BaseLayout>
+<GamesPage games={games} />

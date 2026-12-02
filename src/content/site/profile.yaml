@@ -1,0 +1,22 @@
+# Site owner profile (PLAN.md §4). Replace the placeholders with real details.
+# Leave a URL out to hide its button.
+name: Your Name
+initials: yn
+role: Data Scientist
+headline: Data Scientist at Company.
+location: City, ST
+summary: >-
+  Data scientist writing about forecasting, experimentation and ML in production.
+  Off the clock: indie game dev and running D&D campaigns.
+stack: Python · SQL · dbt · PyTorch
+openTo: [speaking, writing]
+# linkedinUrl: https://www.linkedin.com/in/your-handle/
+# githubUrl: https://github.com/your-handle
+# itchUrl: https://your-handle.itch.io
+# email: you@example.com
+resumePath: /resume.pdf
+skills:
+  - { name: python, level: 0.95 }
+  - { name: sql, level: 0.9 }
+  - { name: forecasting, level: 0.8 }
+  - { name: mlops, level: 0.65 }

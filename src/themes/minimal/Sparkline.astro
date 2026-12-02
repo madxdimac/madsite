@@ -1,0 +1,19 @@
+---
+interface Props {
+  values: number[];
+  label: string;
+}
+const { values, label } = Astro.props;
+const W = 300, H = 60, PAD = 6;
+const max = Math.max(1, ...values);
+const step = values.length > 1 ? W / (values.length - 1) : W;
+const pts = values.map((v, i) => [Math.round(i * step), Math.round(H - PAD - (v / max) * (H - PAD * 2))]);
+const d = pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x},${y}`).join(' ');
+const last = pts[pts.length - 1];
+const total = values.reduce((a, b) => a + b, 0);
+---
+<svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} preserveAspectRatio="none" class="sparkline" role="img" aria-label={`${label}: ${total} in the last ${values.length} months`}>
+  <path d={`${d} L${W},${H} L0,${H} Z`} class="sparkline__area" />
+  <path d={d} class="sparkline__line" vector-effect="non-scaling-stroke" />
+  <circle cx={last[0]} cy={last[1]} r="3" class="sparkline__dot" />
+</svg>

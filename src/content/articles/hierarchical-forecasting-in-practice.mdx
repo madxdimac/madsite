@@ -1,0 +1,30 @@
+---
+title: Hierarchical forecasting in practice
+description: Making store, region and national numbers add up.
+date: 2026-10-14
+tags: [forecasting]
+---
+
+*Sample article.*
+
+Forecasts at different levels of a hierarchy rarely agree. The store forecasts don't sum to the region forecast, and the region forecasts don't sum to the national one. Reconciliation fixes that.
+
+## Bottom-up, top-down, and in between
+
+Bottom-up sums the leaf forecasts. It keeps detail but inherits the noise of small series. Top-down splits the total by historical proportions, which is stable but misses local changes. Optimal reconciliation (MinT) combines all levels using the forecast error covariance.
+
+```python
+from statsforecast import StatsForecast
+from statsforecast.models import AutoETS
+from hierarchicalforecast.core import HierarchicalReconciliation
+from hierarchicalforecast.methods import MinTrace
+
+fcst = StatsForecast(models=[AutoETS(season_length=7)], freq="D")
+base = fcst.forecast(df=Y_train, h=28, fitted=True)
+rec = HierarchicalReconciliation(reconcilers=[MinTrace(method="mint_shrink")])
+reconciled = rec.reconcile(Y_hat_df=base, Y_df=fcst.forecast_fitted_values(), S=S, tags=tags)
+```
+
+## What to report
+
+Report accuracy at the level people make decisions at. A great national number is useless to a store manager.

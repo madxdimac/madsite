@@ -111,14 +111,15 @@ posts: {
 
 // games
 games: {
-  title: string
-  slug: string
+  title: string                 // slug = file name (src/content/games/<slug>.mdx)
   tagline: string
   version: string                // "0.4.0"
   releaseDate: date
   genre?: string
   engine?: string
+  playtime?: string              // "~2 hrs", shown in the meta strip
   keyArt: image
+  keyArtAlt: string (default "")
   trailer: { provider: "youtube" | "vimeo", id: string }
   screenshots?: image[]
   downloads: Array<{
@@ -130,11 +131,14 @@ games: {
   }>
   itchUrl?: string
   feedbackEnabled: boolean (default true)
+  draft: boolean (default false)
   body: MDX                      // description, features, controls, known issues
 }
 
 // site (singleton, e.g. src/content/site/profile.yaml)
-profile: { name, role, location, summary, linkedinUrl, githubUrl, email, resumePath, skills: {name, level}[] }
+profile: { name, initials, role, headline, location?, summary, stack?, openTo: string[],
+           linkedinUrl?, githubUrl?, itchUrl?, email?, resumePath, skills: {name, level}[] }
+// Optional links that are left out hide their buttons.
 ```
 
 Drafts (`draft: true`) are excluded from production builds and RSS feeds but are visible in dev.
@@ -229,7 +233,7 @@ Start from `mockups/tokens.css`. Required custom properties:
 - **Motion:** only subtle hover lifts on tiles (2px), turned off under `prefers-reduced-motion`.
 
 ### 6.4 Supporting multiple themes (if chosen)
-- Content and routes are theme-agnostic. Themes are **layout component sets**: `src/themes/terminal/*`, `src/themes/notebook/*` and `src/themes/minimal/*`, each exporting `BaseLayout`, `PageHeader`, `ArticleList`, `ArticleLayout`, `GameLayout`, and `FeedbackForm`.
+- Content and routes are theme-agnostic. Themes are **layout component sets**: `src/themes/terminal/*`, `src/themes/notebook/*` and `src/themes/minimal/*`, each exporting `BaseLayout`, `PageHeader`, `ArticleList`, `ArticleLayout`, `GameLayout`, and `FeedbackForm`, plus page components (`HomePage`, `ProPage`, `PersonalPage`, `GamesPage`) because each theme's pages differ in structure, not just styling. Route files in `src/pages/` only fetch data and pass it to these; they import them from `src/theme.ts`, the single place the active theme is chosen.
 - The active theme is picked at build time via `SITE_THEME` env (simplest). Optionally, add a client toggle that stores the choice in `localStorage` and swaps a `data-theme` attribute. That requires both layouts to render the same DOM skeleton, so prefer the build-time option unless runtime switching is explicitly wanted.
 
 ### 6.5 Accessibility and quality bars

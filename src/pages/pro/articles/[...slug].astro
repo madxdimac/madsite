@@ -1,12 +1,39 @@
 ---
-import { BaseLayout, PageHeader, Stub } from '../../../theme';
+import { render } from 'astro:content';
+import { ArticleLayout } from '../../../theme';
+import { mdxComponents } from '../../../components/mdx';
+import { url } from '../../../lib/url';
+import { getArticles, articleHref, readingTime, neighbours, type Article } from '../../../lib/content';
+import { tagColor } from '../../../lib/tags';
 
-export function getStaticPaths() {
-  return [{ params: { slug: 'example' } }];
+export async function getStaticPaths() {
+  const articles = await getArticles();
+  return articles.map((article) => ({
+    params: { slug: article.id },
+    props: { article, ...neighbours(articles, article.id) },
+  }));
 }
-const { slug } = Astro.params;
+
+interface Props { article: Article; prev?: Article; next?: Article }
+const { article, prev, next } = Astro.props;
+const { Content, headings } = await render(article);
+const link = (a?: Article) => a && { href: articleHref(a), title: a.data.title };
 ---
-<BaseLayout title={`Article: ${slug}`} section="pro">
-  <PageHeader eyebrow="article" title={`Article: ${slug}`} lede="Data science article layout." />
-  <Stub phase={2}>Rendered from the articles collection.</Stub>
-</BaseLayout>
+<ArticleLayout
+  title={article.data.title}
+  description={article.data.description}
+  date={article.data.date}
+  updated={article.data.updated}
+  readingTime={readingTime(article)}
+  tags={article.data.tags.map((t) => ({ label: t, color: tagColor(t) }))}
+  headings={headings}
+  section="pro"
+  back={{ href: url('/pro/'), label: 'Writing' }}
+  prev={link(prev)}
+  next={link(next)}
+  cover={article.data.cover}
+  coverAlt={article.data.coverAlt}
+  draft={article.data.draft}
+>
+  <Content components={mdxComponents} />
+</ArticleLayout>

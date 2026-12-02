@@ -1,0 +1,12 @@
+---
+import Icon from '../../components/Icon.astro';
+import type { TokenColor } from '../../lib/tags';
+
+interface Props {
+  label: string;
+  color?: TokenColor;
+  icon?: string;
+}
+const { label, color = 'muted', icon = 'tabler:hash' } = Astro.props;
+---
+<span class:list={['chip', `c-${color}`]}><Icon name={icon} />{label}</span>

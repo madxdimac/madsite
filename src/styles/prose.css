@@ -1,0 +1,100 @@
+/* Long-form body text and MDX components. Themes set the --prose-* variables. */
+.prose {
+  --prose-size: 17px;
+  --prose-leading: 1.75;
+  font-size: var(--prose-size);
+  line-height: var(--prose-leading);
+  color: var(--prose);
+}
+.prose > :first-child { margin-top: 0; }
+.prose p, .prose ul, .prose ol { margin: 0 0 1.2em; }
+.prose li { margin: 0.3em 0; }
+.prose a { color: var(--cyan); text-decoration: underline; text-underline-offset: 3px; }
+.prose strong { color: var(--fg); }
+.prose h2 { font-size: 26px; line-height: 1.25; letter-spacing: -0.02em; color: var(--fg); margin: 2em 0 0.5em; scroll-margin-top: 80px; }
+.prose h3 { font-size: 20px; color: var(--fg); margin: 1.6em 0 0.4em; scroll-margin-top: 80px; }
+.prose hr { border: 0; border-top: 1px solid var(--line); margin: 2.5em 0; }
+.prose blockquote { margin: 1.5em 0; padding-left: 18px; border-left: 2px solid var(--accent); color: var(--muted); }
+
+.prose :not(pre) > code {
+  font: 0.86em var(--mono);
+  color: var(--pink);
+  background: var(--bg-darker);
+  padding: 2px 6px;
+  border-radius: 5px;
+}
+
+/* Shiki code blocks */
+.prose pre {
+  position: relative;
+  margin: 1.6em 0;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background-color: var(--bg-darker) !important;
+  font: 14px/1.7 var(--mono);
+  overflow-x: auto;
+  scrollbar-color: var(--current) transparent;
+  scrollbar-width: thin;
+}
+.prose pre code { font: inherit; }
+.code-block { position: relative; }
+.code-block__lang {
+  position: absolute; top: 10px; right: 14px; z-index: 1;
+  font: 11px var(--mono); color: var(--comment); pointer-events: none;
+}
+.code-block__copy {
+  position: absolute; top: 6px; right: 6px; z-index: 2;
+  display: flex; align-items: center; gap: 4px;
+  padding: 4px 8px; border-radius: 6px;
+  border: 1px solid var(--line); background: var(--bg-dark); color: var(--muted);
+  font: 11px var(--mono); cursor: pointer; opacity: 0;
+}
+.code-block:hover .code-block__copy, .code-block__copy:focus-visible { opacity: 1; }
+.code-block:hover .code-block__lang { opacity: 0; }
+
+/* Tables */
+.prose table { width: 100%; border-collapse: collapse; margin: 1.6em 0; font-size: 15px; }
+.prose th, .prose td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+.prose th { font: 500 12px var(--mono); color: var(--comment); text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* Figure */
+.figure { margin: 2em 0; }
+.figure__box { border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-dark); padding: 12px; }
+.figure__box img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.figure figcaption, .video-embed figcaption { font: 12px/1.5 var(--mono); color: var(--comment); margin-top: 10px; }
+
+/* Callout */
+.callout {
+  --callout: var(--cyan);
+  display: flex; gap: 14px; margin: 1.8em 0; padding: 16px 18px;
+  border: 1px solid color-mix(in srgb, var(--callout) 35%, transparent);
+  background: color-mix(in srgb, var(--callout) 6%, transparent);
+  border-radius: var(--radius);
+  font-size: 15px; line-height: 1.65;
+}
+.callout--tip { --callout: var(--green); }
+.callout--warn { --callout: var(--orange); }
+.callout__icon { flex: none; width: 20px; height: 20px; color: var(--callout); margin-top: 2px; }
+.callout__body > :last-child { margin-bottom: 0; }
+.callout__body strong { color: var(--callout); }
+
+/* Video (lite embed) */
+.video-embed { margin: 1.8em 0; }
+.video-embed__frame {
+  position: relative; aspect-ratio: 16 / 9; overflow: hidden;
+  border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--bg-darker);
+}
+.video-embed__frame > a, .video-embed__frame > iframe {
+  position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
+}
+.video-embed__link { display: flex; align-items: center; justify-content: center; }
+.prose .video-embed__link { text-decoration: none; }
+.video-embed__link img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.7; transition: opacity 0.15s; }
+.video-embed__link:hover img { opacity: 0.9; }
+.video-embed__play {
+  position: relative; width: 68px; height: 68px; border-radius: 50%;
+  background: var(--green); color: var(--bg-darker);
+  display: flex; align-items: center; justify-content: center;
+}
+.video-embed__play svg { width: 28px; height: 28px; }

@@ -1,0 +1,59 @@
+---
+// Lists of articles/posts/releases. `cards` = cover-art cards, `rows` = dated rows.
+import { Image } from 'astro:assets';
+import Icon from '../../components/Icon.astro';
+import Chip from './Chip.astro';
+import CoverArt from './CoverArt.astro';
+import { isoDate, type ListItem } from '../../lib/content';
+
+interface Props {
+  items: ListItem[];
+  variant?: 'cards' | 'rows';
+  id?: string;
+  empty?: string;
+}
+const { items, variant = 'rows', id, empty = 'Nothing here yet.' } = Astro.props;
+---
+{items.length === 0 && <p class="muted">{empty}</p>}
+
+{variant === 'cards' && items.length > 0 && (
+  <ul class="fcards" id={id} role="list">
+    {items.map((item) => (
+      <li data-tags={item.tags.map((t) => t.label).join(' ')}>
+        <a href={item.href} class="fcard">
+          <div class="img">
+            {item.cover
+              ? <Image src={item.cover} alt={item.coverAlt ?? ''} widths={[400, 800]} sizes="(min-width: 1080px) 340px, 100vw" />
+              : <CoverArt tag={item.tags[0]?.label} seed={item.id} />}
+          </div>
+          <div class="in">
+            {item.tags[0] && <Chip {...item.tags[0]} />}
+            <h3 class="t">{item.title}</h3>
+            <p class="x">{item.description}</p>
+            <p class="meta mono">
+              <time datetime={item.date.toISOString()}>{isoDate(item.date)}</time>
+              {item.readingTime && <> · {item.readingTime} min</>}
+            </p>
+          </div>
+        </a>
+      </li>
+    ))}
+  </ul>
+)}
+
+{variant === 'rows' && items.length > 0 && (
+  <ul class="rows" id={id} role="list">
+    {items.map((item) => (
+      <li data-tags={item.tags.map((t) => t.label).join(' ')}>
+        <a href={item.href} class="arow">
+          <time class="d" datetime={item.date.toISOString()}>{isoDate(item.date)}</time>
+          <div>
+            <h3 class="t">{item.title}</h3>
+            <p class="x">{item.description}</p>
+          </div>
+          {item.tags[0] && <Chip {...item.tags[0]} />}
+        </a>
+      </li>
+    ))}
+  </ul>
+)}

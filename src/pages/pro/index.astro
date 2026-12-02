@@ -1,11 +1,8 @@
 ---
-import { BaseLayout, PageHeader, Stub } from '../../theme';
-import { url } from '../../lib/url';
+import { ProPage } from '../../theme';
+import { getArticles, getProfile, articleItem } from '../../lib/content';
+
+const [profile, articles] = await Promise.all([getProfile(), getArticles()]);
+const tags = [...new Set(articles.flatMap((a) => a.data.tags))].sort();
 ---
-<BaseLayout title="Professional" section="pro" description="Résumé, links and data science writing.">
-  <PageHeader eyebrow="professional" title="Data Scientist at Company." lede="Summary, résumé, LinkedIn and data science articles." />
-  <Stub phase={2}>
-    Profile panel, skill bars and article cards. Sample article:
-    <a href={url('/pro/articles/example/')}>example article →</a>
-  </Stub>
-</BaseLayout>
+<ProPage profile={profile} articles={articles.map(articleItem)} tags={tags} />

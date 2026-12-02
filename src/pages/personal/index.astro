@@ -1,12 +1,8 @@
 ---
-import { BaseLayout, PageHeader, Stub } from '../../theme';
-import { url } from '../../lib/url';
+import { PersonalPage } from '../../theme';
+import { getPosts, getGames, postItem } from '../../lib/content';
+
+const [posts, games] = await Promise.all([getPosts(), getGames()]);
+const topics = [...new Set(posts.map((p) => p.data.topic))];
 ---
-<BaseLayout title="Personal" section="personal" description="D&D campaigns, one-shots and devlogs.">
-  <PageHeader eyebrow="personal" title="Dice, devlogs and side quests." lede="Campaign recaps, DM notes, one-shots, and the messy middle of making games." />
-  <div id="games"></div>
-  <Stub phase={2}>
-    Featured game card and the posts list. Sample post:
-    <a href={url('/personal/posts/example/')}>example post →</a>
-  </Stub>
-</BaseLayout>
+<PersonalPage posts={posts.map(postItem)} topics={topics} featured={games[0]} />

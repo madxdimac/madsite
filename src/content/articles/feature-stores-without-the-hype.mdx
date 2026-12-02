@@ -1,0 +1,55 @@
+---
+title: Feature stores without the hype
+description: What a feature store actually buys you, and when a well-modeled table is enough.
+date: 2026-11-28
+tags: [ml, sql]
+---
+import latency from '../../assets/images/articles/feature-stores-without-the-hype/fig-latency.png';
+
+*Sample article. It exists to show every element the article layout supports: code, a figure, a callout and a video.*
+
+Feature stores promise consistent features between training and serving, point-in-time correctness, and reuse across teams. Those are real problems. But a lot of teams buy the platform before they have the problem, and end up maintaining infrastructure for three features and one model.
+
+## The problem
+
+Training-serving skew happens when the code that builds features for training differs from the code that builds them at prediction time. The classic example is a rolling aggregate computed in a notebook with `pandas`, then reimplemented in a service.
+
+```python
+import pandas as pd
+
+# rolling 7-day spend per customer
+features = (
+    df.set_index("ts")
+      .groupby("customer_id")["amount"]
+      .rolling("7D")
+      .sum()
+)
+```
+
+If the service version uses calendar days and the notebook uses 168 hours, the model sees slightly different inputs in production, and nobody notices until the metrics drift.
+
+<Figure src={latency} alt="Line chart: p95 feature latency rising over 30 days, higher with the feature store than with the baseline table." caption="fig. 1 — p95 latency over 30 days. Series follow the Dracula order: purple, then pink." />
+
+## When a table is enough
+
+For batch scoring, a well-modeled table with an `as_of` column gives you point-in-time joins with plain SQL:
+
+```sql
+select o.order_id, f.spend_7d
+from orders o
+join customer_features f
+  on f.customer_id = o.customer_id
+ and f.as_of = date_trunc('day', o.created_at) - interval '1 day';
+```
+
+<Callout type="tip">
+Start with the table. Move to a feature store when you have online serving with tight latency budgets, or several teams reusing the same features.
+</Callout>
+
+## Video
+
+<Video provider="youtube" id="aqz-KE-bpKQ" title="Big Buck Bunny (sample video)" />
+
+## Takeaways
+
+The tooling matters less than the contract: one definition per feature, computed once, read everywhere.

@@ -1,4 +1,8 @@
 import type { APIContext } from 'astro';
-import { feed, siteName } from '../../lib/feed';
+import { feed } from '../../lib/feed';
+import { getArticles, getProfile, articleItem } from '../../lib/content';
 
-export const GET = (context: APIContext) => feed(context, `${siteName} · Professional`, 'Data science articles.');
+export async function GET(context: APIContext) {
+  const [profile, articles] = await Promise.all([getProfile(), getArticles()]);
+  return feed(context, `${profile.name} · Professional`, 'Data science articles.', articles.map(articleItem));
+}

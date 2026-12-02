@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from './BaseLayout.astro';
+import ArticleList from './ArticleList.astro';
+import FilterChips from './FilterChips.astro';
+import Icon from '../../components/Icon.astro';
+import { gameHref, type Game, type ListItem } from '../../lib/content';
+
+interface Props {
+  posts: ListItem[];
+  topics: string[];
+  featured?: Game;
+}
+const { posts, topics, featured } = Astro.props;
+const platforms = featured ? [...new Set(featured.data.downloads.map((d) => d.label))].join(', ') : '';
+const g = featured?.data.genre;
+const genre = g ? g[0].toUpperCase() + g.slice(1) : '';
+---
+<BaseLayout title="Personal" section="personal" description="D&D campaigns, one-shots and devlogs.">
+  <div class="wrap page-head">
+    <p class="eyebrow">personal</p>
+    <h1 class="display sm">Dice, devlogs and side quests.</h1>
+    <p class="lede">Campaign recaps, DM notes, one-shots, and the messy middle of making games.</p>
+  </div>
+
+  {featured && (
+    <section class="featured" id="games" aria-label="Featured game">
+      <div class="wrap">
+        <a href={gameHref(featured)} class="fcard feature">
+          <div class="img">
+            <Image src={featured.data.keyArt} alt={featured.data.keyArtAlt} widths={[600, 1200]} sizes="(min-width: 860px) 600px, 100vw" />
+          </div>
+          <div class="in">
+            <span class="chip c-green"><Icon name="tabler:rocket" />v{featured.data.version} · out now</span>
+            <h2 class="t">{featured.data.title}</h2>
+            <p class="x">{featured.data.tagline} {[genre, platforms].filter(Boolean).join(' · ')}.</p>
+            <div class="cta"><span class="btn grn"><Icon name="tabler:download" />Download</span><span class="btn"><Icon name="tabler:player-play" />Trailer</span></div>
+          </div>
+        </a>
+      </div>
+    </section>
+  )}
+
+  <section class="block" aria-labelledby="posts">
+    <div class="wrap">
+      <div class="sechead">
+        <h2 class="sec" id="posts">Posts</h2>
+        {topics.length > 1 && <FilterChips target="post-list" options={topics} label="Filter by topic" />}
+      </div>
+      <ArticleList items={posts} variant="rows" id="post-list" empty="No posts yet." />
+    </div>
+  </section>
+</BaseLayout>

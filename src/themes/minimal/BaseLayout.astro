@@ -4,11 +4,13 @@ import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/500.css';
 import '../../styles/tokens.css';
 import '../../styles/base.css';
+import '../../styles/prose.css';
 import './minimal.css';
 
 import Icon from '../../components/Icon.astro';
 import { url } from '../../lib/url';
-import { site, nav, type Section } from '../../site.config';
+import { siteDescription, nav, type Section } from '../../site.config';
+import { getProfile } from '../../lib/content';
 
 interface Props {
   title?: string;
@@ -16,15 +18,16 @@ interface Props {
   section?: Section;
 }
 
-const { title, description = site.description, section = 'home' } = Astro.props;
+const { title, description = siteDescription, section = 'home' } = Astro.props;
+const site = await getProfile();
 const pageTitle = title ? `${title} · ${site.name}` : site.name;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const year = new Date().getFullYear();
 
 const social = [
-  { href: site.links.linkedin, label: 'LinkedIn', icon: 'tabler:brand-linkedin' },
-  { href: site.links.github, label: 'GitHub', icon: 'tabler:brand-github' },
-  { href: site.links.itch, label: 'itch.io', icon: 'tabler:device-gamepad-2' },
+  { href: site.linkedinUrl, label: 'LinkedIn', icon: 'tabler:brand-linkedin' },
+  { href: site.githubUrl, label: 'GitHub', icon: 'tabler:brand-github' },
+  { href: site.itchUrl, label: 'itch.io', icon: 'tabler:device-gamepad-2' },
 ].filter((s) => s.href);
 ---
 <!doctype html>
@@ -38,6 +41,7 @@ const social = [
     <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
     <link rel="alternate" type="application/rss+xml" title={site.name} href={url('/rss.xml')} />
     <meta name="generator" content={Astro.generator} />
+    <slot name="head" />
   </head>
   <body data-section={section}>
     <a class="skip-link" href="#main">Skip to content</a>

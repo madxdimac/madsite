@@ -1,0 +1,67 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import ArticleList from './ArticleList.astro';
+import FilterChips from './FilterChips.astro';
+import Icon from '../../components/Icon.astro';
+import { url } from '../../lib/url';
+import type { ListItem, Profile } from '../../lib/content';
+
+interface Props {
+  profile: Profile;
+  articles: ListItem[];
+  tags: string[];
+}
+const { profile, articles, tags } = Astro.props;
+const barColors = ['purple', 'pink', 'cyan', 'green', 'orange'];
+const links = [
+  profile.linkedinUrl && { href: profile.linkedinUrl, label: 'LinkedIn', icon: 'tabler:brand-linkedin' },
+  profile.githubUrl && { href: profile.githubUrl, label: 'GitHub', icon: 'tabler:brand-github' },
+  profile.email && { href: `mailto:${profile.email}`, label: 'Email', icon: 'tabler:mail' },
+].filter(Boolean) as { href: string; label: string; icon: string }[];
+---
+<BaseLayout title="Professional" section="pro" description={profile.summary}>
+  <div class="wrap pro-head">
+    <div class="prof">
+      <div>
+        <div class="avatar" aria-hidden="true">{profile.initials.toUpperCase()}</div>
+        <p class="eyebrow">professional</p>
+        <h1 class="display sm">{profile.headline}</h1>
+        <p class="lede">{profile.summary}</p>
+        <div class="cta">
+          <a href={url(profile.resumePath)} class="btn pri" download><Icon name="tabler:file-download" />Download résumé</a>
+          {links.map((l) => <a href={l.href} class="btn" rel="me"><Icon name={l.icon} />{l.label}</a>)}
+        </div>
+      </div>
+      <aside class="panel" aria-label="At a glance">
+        <dl class="kv">
+          <dt>role</dt><dd>{profile.role}</dd>
+          {profile.location && <><dt>based</dt><dd>{profile.location}</dd></>}
+          {profile.stack && <><dt>stack</dt><dd>{profile.stack}</dd></>}
+          {profile.openTo.length > 0 && (
+            <><dt>open to</dt><dd class="open-to">{profile.openTo.map((o, i) => <span class:list={['chip', i % 2 ? 'c-cyan' : 'c-green']}>{o}</span>)}</dd></>
+          )}
+        </dl>
+        {profile.skills.length > 0 && (
+          <ul class="bars" role="list" aria-label="Skills">
+            {profile.skills.map((s, i) => (
+              <li class="bar">
+                <div class="lab"><span>{s.name}</span><span>{s.level.toFixed(2)}</span></div>
+                <div class="tr"><div class:list={['fill', `bg-${barColors[i % barColors.length]}`]} style={`width:${s.level * 100}%`}></div></div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </aside>
+    </div>
+  </div>
+
+  <section class="block" aria-labelledby="writing">
+    <div class="wrap">
+      <div class="sechead">
+        <h2 class="sec" id="writing">Writing</h2>
+        {tags.length > 1 && <FilterChips target="article-list" options={tags} label="Filter by tag" />}
+      </div>
+      <ArticleList items={articles} variant="cards" id="article-list" empty="No articles yet." />
+    </div>
+  </section>
+</BaseLayout>

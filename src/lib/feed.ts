@@ -1,16 +1,22 @@
 import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
-import { site } from '../site.config';
+import type { ListItem } from './content';
 
-// Phase 1: valid but empty feeds. Items are added once collections exist.
-export function feed(context: APIContext, title: string, description: string) {
+/** RSS feed from list items. Drafts are already excluded by the content helpers. */
+export function feed(context: APIContext, title: string, description: string, items: ListItem[]) {
   return rss({
     title,
     description,
     site: new URL(import.meta.env.BASE_URL, context.site),
-    items: [],
+    items: items
+      .sort((a, b) => b.date.valueOf() - a.date.valueOf())
+      .map((i) => ({
+        title: i.title,
+        description: i.description,
+        pubDate: i.date,
+        link: i.href,
+        categories: i.tags.map((t) => t.label),
+      })),
     customData: '<language>en</language>',
   });
 }
-
-export const siteName = site.name;

@@ -1,0 +1,59 @@
+---
+// Generated data-viz cover for article cards without a cover image.
+// The motif comes from the first tag; the shape varies by slug so two
+// articles with the same tag don't look identical.
+interface Props {
+  tag?: string;
+  seed: string;
+}
+const { tag = '', seed } = Astro.props;
+
+let h = 2166136261;
+for (const ch of seed) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
+const rand = () => ((h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0) % 1000) / 1000;
+
+const motif = ['ml', 'forecasting', 'experimentation'].includes(tag) ? tag : 'default';
+const scatter = Array.from({ length: 9 }, (_, i) => ({
+  x: 30 + i * 32,
+  y: Math.round(140 - i * 10 - rand() * 40),
+}));
+const wave = Array.from({ length: 9 }, (_, i) => ({ x: i * 40, y: Math.round(110 - i * 7 + (rand() - 0.5) * 40) }));
+const line = wave.map((p, i) => `${i ? 'L' : 'M'}${p.x} ${p.y}`).join(' ');
+const band =
+  wave.map((p, i) => `${i ? 'L' : 'M'}${p.x} ${p.y + 14}`).join(' ') +
+  ' ' + [...wave].reverse().map((p) => `L${p.x} ${p.y - 18 - (p.x / 320) * 20}`).join(' ') + ' Z';
+const bars = [0, 1, 2].map((i) => ({ x: 70 + i * 70, h: Math.round(60 + rand() * 70) }));
+---
+<svg viewBox="0 0 320 180" class="cover-art" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+  {motif === 'ml' && (
+    <g>
+      {scatter.map((p) => <circle cx={p.x} cy={p.y} r="4" class="ca-purple" opacity="0.85" />)}
+      <path d={`M20 ${scatter[0].y + 12} L300 ${scatter[8].y - 6}`} class="ca-stroke-pink" stroke-dasharray="4 5" />
+    </g>
+  )}
+  {motif === 'forecasting' && (
+    <g>
+      <path d={band} class="ca-orange" opacity="0.14" />
+      <path d={line} class="ca-stroke-orange" />
+    </g>
+  )}
+  {motif === 'experimentation' && (
+    <g>
+      {bars.map((b, i) => (
+        <g>
+          <rect x={b.x} y={160 - b.h} width="44" height={b.h} rx="4" class={i === bars.length - 1 ? 'ca-green' : 'ca-comment'} />
+          <line x1={b.x + 22} x2={b.x + 22} y1={145 - b.h} y2={175 - b.h} class="ca-stroke-fg" />
+        </g>
+      ))}
+    </g>
+  )}
+  {motif === 'default' && (
+    <g>
+      {Array.from({ length: 7 }, (_, r) =>
+        Array.from({ length: 12 }, (_, c) => (
+          <circle cx={22 + c * 25} cy={20 + r * 24} r={rand() > 0.8 ? 3 : 1.5} class="ca-cyan" opacity={rand() > 0.8 ? 0.9 : 0.35} />
+        )),
+      )}
+    </g>
+  )}
+</svg>

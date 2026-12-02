@@ -1,0 +1,31 @@
+---
+// Client-side filter for a list of items with data-tags="a b c".
+// Hidden without JS, so every item stays visible.
+interface Props {
+  target: string; // id of the list element
+  options: string[];
+  label: string;
+}
+const { target, options, label } = Astro.props;
+---
+<div class="filters" data-filter-for={target} role="group" aria-label={label} hidden>
+  <button type="button" class="chip" aria-pressed="true" data-value="">all</button>
+  {options.map((o) => <button type="button" class="chip" aria-pressed="false" data-value={o}>{o}</button>)}
+</div>
+
+<script>
+  for (const group of document.querySelectorAll<HTMLElement>('[data-filter-for]')) {
+    const list = document.getElementById(group.dataset.filterFor!);
+    if (!list) continue;
+    group.hidden = false;
+    group.addEventListener('click', (event) => {
+      const button = (event.target as Element).closest<HTMLButtonElement>('button[data-value]');
+      if (!button) return;
+      const value = button.dataset.value!;
+      for (const b of group.querySelectorAll('button')) b.setAttribute('aria-pressed', String(b === button));
+      for (const item of list.querySelectorAll<HTMLElement>('[data-tags]')) {
+        item.hidden = value !== '' && !item.dataset.tags!.split(' ').includes(value);
+      }
+    });
+  }
+</script>

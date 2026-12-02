@@ -1,0 +1,69 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import ArticleList from './ArticleList.astro';
+import Sparkline from './Sparkline.astro';
+import Icon from '../../components/Icon.astro';
+import { url } from '../../lib/url';
+import type { ListItem, Profile } from '../../lib/content';
+
+interface Props {
+  profile: Profile;
+  counts: { articles: number; posts: number; games: number };
+  perMonth: number[];
+  latest: ListItem[];
+  tiles: { section: 'pro' | 'personal' | 'games'; href: string; icon: string; title: string; text: string; idx: string }[];
+}
+const { profile, counts, perMonth, latest, tiles } = Astro.props;
+---
+<BaseLayout section="home">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">data · games · dice</p>
+        <h1 class="display">Hi, I'm {profile.name}.<br /><span class="acc">I turn data into decisions</span> and ideas into games.</h1>
+        <p class="lede">{profile.summary}</p>
+        <div class="cta">
+          <a href={url('/pro/')} class="btn pri"><Icon name="tabler:briefcase" />Professional</a>
+          <a href={url('/personal/')} class="btn"><Icon name="tabler:sparkles" />Personal</a>
+          <a href={url(profile.resumePath)} class="btn"><Icon name="tabler:file-download" />Résumé</a>
+        </div>
+      </div>
+      <section class="panel" aria-label="Site stats">
+        <dl class="stats">
+          <div class="stat"><dt class="l">articles</dt><dd class="v c-purple">{counts.articles}</dd></div>
+          <div class="stat"><dt class="l">hobby posts</dt><dd class="v c-pink">{counts.posts}</dd></div>
+          <div class="stat"><dt class="l">games</dt><dd class="v c-green">{counts.games}</dd></div>
+        </dl>
+        <div class="spark">
+          <div class="row"><span>posts / month</span><span>12 mo</span></div>
+          <Sparkline values={perMonth} label="Articles and posts per month" />
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="block" aria-label="Sections">
+    <div class="wrap">
+      <ul class="tiles" role="list">
+        {tiles.map((t) => (
+          <li>
+            <a href={t.href} class:list={['tile', `t-${t.section}`]}>
+              <div class="ic"><Icon name={t.icon} /></div>
+              <Icon name="tabler:arrow-up-right" class="go" />
+              <h2>{t.title}</h2>
+              <p>{t.text}</p>
+              <div class="idx">{t.idx}</div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="latest">
+    <div class="wrap">
+      <div class="sechead"><h2 class="sec" id="latest">Latest</h2><a href={url('/pro/')} class="more">All writing <Icon name="tabler:arrow-right" /></a></div>
+      <ArticleList items={latest} variant="rows" />
+    </div>
+  </section>
+</BaseLayout>

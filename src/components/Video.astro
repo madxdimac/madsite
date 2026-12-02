@@ -1,0 +1,50 @@
+---
+// Lite video embed: a thumbnail link that becomes the player on click.
+// Without JS it is a plain link to the video page.
+import Icon from './Icon.astro';
+
+interface Props {
+  provider: 'youtube' | 'vimeo';
+  id: string;
+  title: string;
+  caption?: string;
+}
+const { provider, id, title, caption } = Astro.props;
+const src = {
+  youtube: {
+    watch: `https://www.youtube.com/watch?v=${id}`,
+    embed: `https://www.youtube-nocookie.com/embed/${id}?autoplay=1`,
+    thumb: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
+  },
+  vimeo: {
+    watch: `https://vimeo.com/${id}`,
+    embed: `https://player.vimeo.com/video/${id}?autoplay=1`,
+    thumb: undefined,
+  },
+}[provider];
+---
+<figure class="video-embed">
+  <div class="video-embed__frame">
+    <a href={src.watch} data-embed={src.embed} data-title={title} class="video-embed__link">
+      {src.thumb && <img src={src.thumb} alt="" loading="lazy" decoding="async" />}
+      <span class="video-embed__play"><Icon name="tabler:player-play-filled" /></span>
+      <span class="visually-hidden">Play video: {title}</span>
+    </a>
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<script>
+  document.addEventListener('click', (event) => {
+    const link = (event.target as Element | null)?.closest<HTMLAnchorElement>('a[data-embed]');
+    if (!link) return;
+    event.preventDefault();
+    const frame = document.createElement('iframe');
+    frame.src = link.dataset.embed!;
+    frame.title = link.dataset.title ?? 'Video';
+    frame.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+    frame.allowFullscreen = true;
+    link.replaceWith(frame);
+    frame.focus();
+  });
+</script>

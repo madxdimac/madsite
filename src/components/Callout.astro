@@ -1,0 +1,18 @@
+---
+// <Callout type="note|warn|tip"> for MDX.
+import Icon from './Icon.astro';
+
+interface Props {
+  type?: 'note' | 'warn' | 'tip';
+}
+const { type = 'note' } = Astro.props;
+const meta = {
+  note: { icon: 'tabler:info-circle', label: 'Note' },
+  tip: { icon: 'tabler:bulb', label: 'Tip' },
+  warn: { icon: 'tabler:alert-triangle', label: 'Warning' },
+}[type];
+---
+<aside class:list={['callout', `callout--${type}`]} aria-label={meta.label}>
+  <Icon name={meta.icon} class="callout__icon" />
+  <div class="callout__body"><strong>{meta.label}.</strong> <slot /></div>
+</aside>

@@ -1,12 +1,15 @@
 ---
 import { BaseLayout, PageHeader, Stub } from '../../theme';
+import { getGames, type Game } from '../../lib/content';
 
-export function getStaticPaths() {
-  return [{ params: { slug: 'example' } }];
+export async function getStaticPaths() {
+  return (await getGames()).map((game) => ({ params: { slug: game.id }, props: { game } }));
 }
-const { slug } = Astro.params;
+
+interface Props { game: Game }
+const { game } = Astro.props;
 ---
-<BaseLayout title={`Game: ${slug}`} section="games">
-  <PageHeader eyebrow="game" title={`Game: ${slug}`} lede="Trailer, downloads and feedback form." />
-  <Stub phase={3}>Rendered from the games collection.</Stub>
+<BaseLayout title={game.data.title} section="games" description={game.data.tagline}>
+  <PageHeader eyebrow={`game · ${game.data.genre ?? 'game'}`} title={game.data.title} lede={game.data.tagline} />
+  <Stub phase={3}>Trailer, downloads, meta strip and the feedback form.</Stub>
 </BaseLayout>

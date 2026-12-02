@@ -1,46 +1,32 @@
 ---
-import { BaseLayout, Stub } from '../theme';
-import Icon from '../components/Icon.astro';
+import { HomePage } from '../theme';
 import { url } from '../lib/url';
-import { site } from '../site.config';
+import {
+  getArticles, getPosts, getGames, getProfile, monthlyCounts,
+  articleItem, postItem, releaseItem,
+} from '../lib/content';
+
+const [profile, articles, posts, games] = await Promise.all([getProfile(), getArticles(), getPosts(), getGames()]);
+
+const latest = [...articles.map(articleItem), ...posts.map(postItem), ...games.map(releaseItem)]
+  .sort((a, b) => b.date.valueOf() - a.date.valueOf())
+  .slice(0, 5);
+
+const perMonth = monthlyCounts([...articles, ...posts].map((e) => e.data.date));
+
+const articleTags = [...new Set(articles.flatMap((a) => a.data.tags))].slice(0, 3).join(' · ');
+const postTopics = [...new Set(posts.map((p) => p.data.topic))].join(' · ');
 
 const tiles = [
-  { cls: 't-pro', href: '/pro/', icon: 'tabler:chart-dots-3', title: 'Professional', text: 'Résumé, LinkedIn and data science writing.', idx: '01 / ml · forecasting · experimentation' },
-  { cls: 't-personal', href: '/personal/', icon: 'tabler:dice-5', title: 'Personal', text: 'D&D campaigns, one-shots and devlogs.', idx: '02 / dnd · gamedev' },
-  { cls: 't-games', href: '/games/', icon: 'tabler:device-gamepad-2', title: 'Games', text: 'Play my games and tell me what broke.', idx: '03 / downloads · feedback' },
-];
+  { section: 'pro', href: url('/pro/'), icon: 'tabler:chart-dots-3', title: 'Professional', text: 'Résumé, LinkedIn and data science writing.', idx: `01 / ${articleTags || 'writing'}` },
+  { section: 'personal', href: url('/personal/'), icon: 'tabler:dice-5', title: 'Personal', text: 'D&D campaigns, one-shots and devlogs.', idx: `02 / ${postTopics || 'posts'}` },
+  { section: 'games', href: url('/games/'), icon: 'tabler:device-gamepad-2', title: 'Games', text: 'Play my games and tell me what broke.', idx: '03 / downloads · feedback' },
+] as const;
 ---
-<BaseLayout section="home">
-  <div class="hero">
-    <div class="wrap">
-      <p class="eyebrow">data · games · dice</p>
-      <h1 class="display">Hi, I'm {site.name}.<br /><span class="acc">I turn data into decisions</span> and ideas into games.</h1>
-      <p class="lede">Data scientist writing about forecasting, experimentation and ML in production. Off the clock: indie game dev and running D&amp;D campaigns.</p>
-      <div class="cta">
-        <a href={url('/pro/')} class="btn pri"><Icon name="tabler:briefcase" />Professional</a>
-        <a href={url('/personal/')} class="btn"><Icon name="tabler:sparkles" />Personal</a>
-        <a href={url('/resume.pdf')} class="btn"><Icon name="tabler:file-download" />Résumé</a>
-      </div>
-    </div>
-  </div>
-
-  <section class="block" aria-label="Sections">
-    <div class="wrap">
-      <div class="tiles">
-        {tiles.map((t) => (
-          <a href={url(t.href)} class:list={['tile', t.cls]}>
-            <div class="ic"><Icon name={t.icon} /></div>
-            <Icon name="tabler:arrow-up-right" class="go" />
-            <h2>{t.title}</h2>
-            <p>{t.text}</p>
-            <div class="idx">{t.idx}</div>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="block">
-    <Stub phase={2}>The stats panel, sparkline and "Latest" list come from the content collections.</Stub>
-  </section>
-</BaseLayout>
+<HomePage
+  profile={profile}
+  counts={{ articles: articles.length, posts: posts.length, games: games.length }}
+  perMonth={perMonth}
+  latest={latest}
+  tiles={[...tiles]}
+/>

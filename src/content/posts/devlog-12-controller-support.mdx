@@ -1,0 +1,25 @@
+---
+title: "Devlog #12: controller support"
+description: Input remapping, dead zones, and one very annoying bug.
+date: 2026-11-02
+topic: gamedev
+series: project-name-devlog
+---
+
+*Sample post.*
+
+Controller support landed this week. Most of it was straightforward; one bug wasn't.
+
+## Dead zones
+
+Sticks rarely rest at exactly zero. Without a dead zone, the character drifts.
+
+```gdscript
+func read_move() -> Vector2:
+    var v := Input.get_vector("left", "right", "up", "down")
+    return v if v.length() > 0.2 else Vector2.ZERO
+```
+
+## The bug
+
+Menus read input on the same frame the game unpaused, so pressing A to resume also made the character jump. The fix was to consume the event in the pause menu.
