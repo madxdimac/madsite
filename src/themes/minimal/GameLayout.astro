@@ -1,0 +1,93 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from './BaseLayout.astro';
+import FeedbackForm from './FeedbackForm.astro';
+import Icon from '../../components/Icon.astro';
+import Video from '../../components/Video.astro';
+import { url } from '../../lib/url';
+import { isoDate, type Game } from '../../lib/content';
+
+interface Props {
+  game: Game;
+}
+const { game } = Astro.props;
+const d = game.data;
+
+const platformIcon = {
+  windows: 'tabler:brand-windows',
+  macos: 'tabler:brand-apple',
+  linux: 'tabler:brand-ubuntu',
+  web: 'tabler:world',
+  other: 'tabler:package',
+} as const;
+
+const meta = [
+  { label: 'version', value: d.version },
+  { label: 'released', value: isoDate(d.releaseDate) },
+  d.engine && { label: 'engine', value: d.engine },
+  d.playtime && { label: 'playtime', value: d.playtime },
+].filter(Boolean) as { label: string; value: string }[];
+---
+<BaseLayout title={d.title} description={d.tagline} section="games">
+  <div class="wrap game-head">
+    <a href={url('/games/')} class="back"><Icon name="tabler:arrow-left" />Games</a>
+    <div class="game-title">
+      <div>
+        <p class="eyebrow">game{d.genre && <> · {d.genre}</>}</p>
+        <h1 class="display sm">{d.title}</h1>
+        <p class="lede">{d.tagline}</p>
+      </div>
+      {d.itchUrl && <a href={d.itchUrl} class="btn"><Icon name="tabler:brand-itch" />itch.io</a>}
+    </div>
+
+    <div class="ghero">
+      <Video provider={d.trailer.provider} id={d.trailer.id} title={`${d.title} trailer`} />
+      <section aria-labelledby="downloads">
+        <p class="eyebrow" id="downloads">download v{d.version}</p>
+        <ul class="dl" role="list">
+          {d.downloads.map((dl) => (
+            <li>
+              <a href={dl.url}>
+                <Icon name={platformIcon[dl.platform]} class="p" />
+                <div>
+                  <div class="nm">{dl.label}</div>
+                  {dl.size && <div class="sz">{dl.size}</div>}
+                  {dl.sha256 && <div class="sz" title={dl.sha256}>sha256 {dl.sha256.slice(0, 12)}…</div>}
+                </div>
+                <Icon name={dl.platform === 'web' ? 'tabler:external-link' : 'tabler:download'} class="r" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+
+    <dl class="meta3">
+      {meta.map((m) => <div><dt class="l">{m.label}</dt><dd class="mv">{m.value}</dd></div>)}
+    </dl>
+
+    <div class="prose game-body">
+      <slot />
+    </div>
+
+    {d.screenshots && d.screenshots.length > 0 && (
+      <ul class="shots" role="list" aria-label="Screenshots">
+        {d.screenshots.map((s, i) => (
+          <li><a href={s.src}><Image src={s} alt={`${d.title} screenshot ${i + 1}`} widths={[400, 800]} sizes="(min-width: 860px) 340px, 100vw" /></a></li>
+        ))}
+      </ul>
+    )}
+  </div>
+
+  {d.feedbackEnabled && (
+    <section class="block" aria-labelledby="feedback">
+      <div class="wrap feedback">
+        <div>
+          <h2 class="sec" id="feedback">Feedback</h2>
+          <p class="muted">Bugs, ideas, or just how it felt. Every submission is read — and yes, it ends up in a dataframe.</p>
+        </div>
+        <FeedbackForm game={game.id} version={d.version} />
+      </div>
+    </section>
+  )}
+</BaseLayout>

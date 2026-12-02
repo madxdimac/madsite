@@ -1,5 +1,7 @@
 ---
-import { BaseLayout, PageHeader, Stub } from '../../theme';
+import { render } from 'astro:content';
+import { GameLayout } from '../../theme';
+import { mdxComponents } from '../../components/mdx';
 import { getGames, type Game } from '../../lib/content';
 
 export async function getStaticPaths() {
@@ -8,8 +10,8 @@ export async function getStaticPaths() {
 
 interface Props { game: Game }
 const { game } = Astro.props;
+const { Content } = await render(game);
 ---
-<BaseLayout title={game.data.title} section="games" description={game.data.tagline}>
-  <PageHeader eyebrow={`game · ${game.data.genre ?? 'game'}`} title={game.data.title} lede={game.data.tagline} />
-  <Stub phase={3}>Trailer, downloads, meta strip and the feedback form.</Stub>
-</BaseLayout>
+<GameLayout game={game}>
+  <Content components={mdxComponents} />
+</GameLayout>

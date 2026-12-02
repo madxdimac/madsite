@@ -1,0 +1,96 @@
+---
+// Feedback form posting to Formspree. Without JS it is a normal POST and
+// Formspree shows its own confirmation page; with JS it submits in place.
+import Icon from '../../components/Icon.astro';
+import { feedback } from '../../site.config';
+
+interface Props {
+  game: string;
+  version: string;
+}
+const { game, version } = Astro.props;
+---
+<form class="fb" action={feedback.endpoint} method="POST" data-feedback>
+  <input type="hidden" name="game" value={game} />
+  <input type="hidden" name="version" value={version} />
+  <input type="hidden" name="_subject" value={`Feedback: ${game} v${version}`} />
+  <!-- Honeypot: real people never see or fill this. -->
+  <div class="hp" aria-hidden="true">
+    <label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label>
+  </div>
+
+  <div>
+    <label for="fb-name">Name <span class="dim">(optional)</span></label>
+    <input id="fb-name" name="name" autocomplete="name" placeholder="Anonymous" />
+  </div>
+  <div>
+    <label for="fb-email">Email <span class="dim">(optional)</span></label>
+    <input id="fb-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" />
+  </div>
+
+  <fieldset class="full seg">
+    <legend>Rating</legend>
+    <div class="seg-row">
+      {[1, 2, 3, 4, 5].map((n) => (
+        <label class="seg-opt">
+          <input type="radio" name="rating" value={n} required />
+          <span>{n}</span>
+        </label>
+      ))}
+    </div>
+  </fieldset>
+
+  <div class="full">
+    <label for="fb-kind">Type</label>
+    <select id="fb-kind" name="kind">
+      <option value="general">General feedback</option>
+      <option value="bug">Bug report</option>
+      <option value="feature">Feature idea</option>
+    </select>
+  </div>
+  <div class="full">
+    <label for="fb-message">Message</label>
+    <textarea id="fb-message" name="message" rows="5" required placeholder="What worked, what didn't, what broke…"></textarea>
+  </div>
+
+  <div class="full fb-actions">
+    <button class="btn pri" type="submit"><Icon name="tabler:send" />Send feedback</button>
+    <p class="fb-status" role="status" aria-live="polite"></p>
+  </div>
+</form>
+
+<script>
+  for (const form of document.querySelectorAll<HTMLFormElement>('form[data-feedback]')) {
+    const status = form.querySelector<HTMLElement>('.fb-status')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const show = (kind: 'ok' | 'err' | '', text: string) => {
+      status.dataset.state = kind;
+      status.textContent = text;
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      button.disabled = true;
+      show('', 'Sending…');
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+        if (res.ok) {
+          form.reset();
+          show('ok', 'Thanks — received.');
+        } else {
+          const data = await res.json().catch(() => ({}));
+          const msg = data?.errors?.map((e: { message: string }) => e.message).join(' ') || 'Something went wrong.';
+          show('err', `${msg} Please try again.`);
+        }
+      } catch {
+        show('err', "Couldn't reach the server. Check your connection and try again.");
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
+</script>

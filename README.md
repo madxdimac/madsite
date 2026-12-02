@@ -56,3 +56,10 @@ Until the editor arrives (Phase 4), add an `.mdx` file:
 Set `draft: true` to keep an entry out of the production build; it still shows in `npm run dev`.
 Inside a body you can use `<Figure src alt caption />`, `<Video provider="youtube" id="…" title="…" />`
 and `<Callout type="note|tip|warn">…</Callout>` without importing them.
+
+## Game feedback
+
+The feedback form on each game page posts to Formspree (free plan, about 50 submissions a month).
+Submissions arrive by email at the Formspree account's address. The form ID is set once, in
+`feedback.formspreeId` in `src/site.config.ts`. Set `feedbackEnabled: false` in a game's
+frontmatter to hide its form.
