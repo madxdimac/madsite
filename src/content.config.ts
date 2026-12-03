@@ -114,9 +114,20 @@ const site = defineCollection({
         eyebrow: opt(z.string()),
         heading: withDefault('Personal.'),
         lede: opt(z.string()),
+        // Featured card: Keystatic's conditional field saves { discriminant, value }.
+        // auto = newest game; none = no card; game/post = that entry's slug.
+        featured: z
+          .discriminatedUnion('discriminant', [
+            z.object({ discriminant: z.literal('auto') }),
+            z.object({ discriminant: z.literal('none') }),
+            z.object({ discriminant: z.literal('game'), value: z.string().nullish() }),
+            z.object({ discriminant: z.literal('post'), value: z.string().nullish() }),
+          ])
+          .prefault({ discriminant: 'auto' }),
         featuredBadge: opt(z.string()),
         downloadLabel: withDefault('Download'),
         trailerLabel: withDefault('Trailer'),
+        readLabel: withDefault('Read'),
         postsHeading: withDefault('Posts'),
         emptyText: withDefault('No posts yet.'),
       })

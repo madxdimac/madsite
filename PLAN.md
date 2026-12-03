@@ -142,8 +142,8 @@ profile: {
   home:     { eyebrow?, heading?, summary? },                  // home hero
   pro:      { headline, summary?, role?, location?, stack?,    // /pro header and side panel
               openTo: string[], skills: {name, level}[] },
-  personal: { description, eyebrow?, heading, lede?, featuredBadge?,  // /personal text
-              downloadLabel, trailerLabel, postsHeading, emptyText },
+  personal: { description, eyebrow?, heading, lede?, featured,      // /personal text
+              featuredBadge?, downloadLabel, trailerLabel, readLabel, postsHeading, emptyText },
   games:    { description, eyebrow?, heading, lede?, emptyText },     // /games list text
   links:    { resume, linkedin?, github?, itch?, email? },     // /pro buttons and footer
 }
@@ -151,6 +151,8 @@ profile: {
 // home.heading is one multi-line field: line breaks are kept and *words* render purple
 // (src/lib/heading.ts); empty shows "Hi, I'm <name>.".
 // pro.summary is also /pro's meta description; personal/games.description are theirs.
+// personal.featured picks the card at the top of /personal: { discriminant: auto | none | game | post,
+// value?: slug }. auto = newest game; a missing or (in production) draft choice falls back to auto.
 // links.resume is a file in public/ (default /resume.pdf) or a full URL.
 // Individual game pages take their text from the game's entry, not the profile.
 ```

@@ -232,13 +232,33 @@ export default config({
             eyebrow: fields.text({ label: 'Eyebrow', description: 'Small label above the heading. Leave empty to hide.' }),
             heading: fields.text({ label: 'Heading' }),
             lede: fields.text({ label: 'Intro', description: 'Paragraph under the heading', multiline: true }),
+            featured: fields.conditional(
+              fields.select({
+                label: 'Featured item',
+                description: 'The big card at the top of the page',
+                options: [
+                  { label: 'Newest game', value: 'auto' },
+                  { label: 'A game', value: 'game' },
+                  { label: 'A post', value: 'post' },
+                  { label: 'None', value: 'none' },
+                ],
+                defaultValue: 'auto',
+              }),
+              {
+                auto: fields.empty(),
+                none: fields.empty(),
+                game: fields.relationship({ label: 'Game', collection: 'games' }),
+                post: fields.relationship({ label: 'Post', collection: 'posts', description: 'A draft post is only featured in npm run dev; the live site shows the newest game instead.' }),
+              },
+            ),
             featuredBadge: fields.text({ label: 'Featured game badge', description: 'Green chip on the featured game card, after the version, e.g. out now. Leave empty to show just the version.' }),
             downloadLabel: fields.text({ label: 'Featured game: download button' }),
             trailerLabel: fields.text({ label: 'Featured game: trailer button' }),
+            readLabel: fields.text({ label: 'Featured post: read button' }),
             postsHeading: fields.text({ label: 'Posts heading', description: 'Heading above the list of posts' }),
             emptyText: fields.text({ label: 'No posts message', description: 'Shown when there are no posts yet' }),
           },
-          { label: 'Personal page', description: 'Text on /personal. Posts come from the Posts collection; the featured game is the newest game.' },
+          { label: 'Personal page', description: 'Text on /personal. Posts come from the Posts collection.' },
         ),
 
         games: fields.object(

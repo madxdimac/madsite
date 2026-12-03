@@ -32,9 +32,12 @@ personal:
   eyebrow: personal
   heading: side quests
   lede: A collection of side projects, one-shots and random experiments.
+  featured:
+    discriminant: auto
   featuredBadge: out now
   downloadLabel: Download
   trailerLabel: Trailer
+  readLabel: Read
   postsHeading: Posts
   emptyText: No posts yet.
 games:

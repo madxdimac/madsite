@@ -2,20 +2,25 @@
 import { Image } from 'astro:assets';
 import BaseLayout from './BaseLayout.astro';
 import ArticleList from './ArticleList.astro';
+import CoverArt from './CoverArt.astro';
 import FilterChips from './FilterChips.astro';
 import Icon from '../../components/Icon.astro';
-import { gameHref, type Game, type ListItem, type Profile } from '../../lib/content';
+import { gameHref, postHref, isoDate, type Featured, type ListItem, type Profile } from '../../lib/content';
+import { topicMeta } from '../../lib/tags';
 
 interface Props {
   text: Profile['personal'];
   posts: ListItem[];
   topics: string[];
-  featured?: Game;
+  featured?: Featured;
 }
 const { text, posts, topics, featured } = Astro.props;
-const platforms = featured ? [...new Set(featured.data.downloads.map((d) => d.label))].join(', ') : '';
-const g = featured?.data.genre;
+const game = featured?.kind === 'game' ? featured.game : undefined;
+const post = featured?.kind === 'post' ? featured.post : undefined;
+const platforms = game ? [...new Set(game.data.downloads.map((d) => d.label))].join(', ') : '';
+const g = game?.data.genre;
 const genre = g ? g[0].toUpperCase() + g.slice(1) : '';
+const topic = post ? topicMeta(post.data.topic) : undefined;
 ---
 <BaseLayout title="Personal" section="personal" description={text.description}>
   <div class="wrap page-head">
@@ -24,18 +29,38 @@ const genre = g ? g[0].toUpperCase() + g.slice(1) : '';
     {text.lede && <p class="lede">{text.lede}</p>}
   </div>
 
-  {featured && (
+  {game && (
     <section class="featured" id="games" aria-label="Featured game">
       <div class="wrap">
-        <a href={gameHref(featured)} class="fcard feature">
+        <a href={gameHref(game)} class="fcard feature">
           <div class="img">
-            <Image src={featured.data.keyArt} alt={featured.data.keyArtAlt} widths={[600, 1200]} sizes="(min-width: 860px) 600px, 100vw" />
+            <Image src={game.data.keyArt} alt={game.data.keyArtAlt} widths={[600, 1200]} sizes="(min-width: 860px) 600px, 100vw" />
           </div>
           <div class="in">
-            <span class="chip c-green"><Icon name="tabler:rocket" />v{featured.data.version}{text.featuredBadge && <> · {text.featuredBadge}</>}</span>
-            <h2 class="t">{featured.data.title}</h2>
-            <p class="x">{featured.data.tagline} {[genre, platforms].filter(Boolean).join(' · ')}.</p>
+            <span class="chip c-green"><Icon name="tabler:rocket" />v{game.data.version}{text.featuredBadge && <> · {text.featuredBadge}</>}</span>
+            <h2 class="t">{game.data.title}</h2>
+            <p class="x">{game.data.tagline} {[genre, platforms].filter(Boolean).join(' · ')}.</p>
             <div class="cta"><span class="btn grn"><Icon name="tabler:download" />{text.downloadLabel}</span><span class="btn"><Icon name="tabler:player-play" />{text.trailerLabel}</span></div>
+          </div>
+        </a>
+      </div>
+    </section>
+  )}
+
+  {post && topic && (
+    <section class="featured" aria-label="Featured post">
+      <div class="wrap">
+        <a href={postHref(post)} class="fcard feature">
+          <div class="img">
+            {post.data.cover
+              ? <Image src={post.data.cover} alt={post.data.coverAlt ?? ''} widths={[600, 1200]} sizes="(min-width: 860px) 600px, 100vw" />
+              : <CoverArt tag={post.data.topic} seed={post.id} />}
+          </div>
+          <div class="in">
+            <span class:list={['chip', `c-${topic.color}`]}><Icon name={topic.icon} />{topic.label} · <time datetime={isoDate(post.data.date)}>{isoDate(post.data.date)}</time></span>
+            <h2 class="t">{post.data.title}</h2>
+            <p class="x">{post.data.description}</p>
+            <div class="cta"><span class="btn grn"><Icon name="tabler:arrow-right" />{text.readLabel}</span></div>
           </div>
         </a>
       </div>

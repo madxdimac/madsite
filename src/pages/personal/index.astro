@@ -1,8 +1,22 @@
 ---
 import { PersonalPage } from '../../theme';
-import { getPosts, getGames, getProfile, postItem } from '../../lib/content';
+import { getPosts, getGames, getProfile, postItem, type Featured } from '../../lib/content';
 
 const [profile, posts, games] = await Promise.all([getProfile(), getPosts(), getGames()]);
 const topics = [...new Set(posts.map((p) => p.data.topic))];
+
+// The featured card is chosen in Profile → Personal page. getPosts/getGames already
+// drop drafts in production, so a missing or draft choice falls back to the newest game.
+const choice = profile.personal.featured;
+const newest: Featured | undefined = games[0] && { kind: 'game', game: games[0] };
+let featured: Featured | undefined;
+if (choice.discriminant === 'none') featured = undefined;
+else if (choice.discriminant === 'game') {
+  const game = games.find((g) => g.id === choice.value);
+  featured = game ? { kind: 'game', game } : newest;
+} else if (choice.discriminant === 'post') {
+  const post = posts.find((p) => p.id === choice.value);
+  featured = post ? { kind: 'post', post } : newest;
+} else featured = newest;
 ---
-<PersonalPage text={profile.personal} posts={posts.map(postItem)} topics={topics} featured={games[0]} />
+<PersonalPage text={profile.personal} posts={posts.map(postItem)} topics={topics} featured={featured} />

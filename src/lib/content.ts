@@ -7,6 +7,8 @@ export type Article = CollectionEntry<'articles'>;
 export type Post = CollectionEntry<'posts'>;
 export type Game = CollectionEntry<'games'>;
 export type Profile = CollectionEntry<'site'>['data'];
+/** The card at the top of /personal (Profile → Personal page → Featured item). */
+export type Featured = { kind: 'game'; game: Game } | { kind: 'post'; post: Post };
 
 /** Drafts show in `astro dev` and are dropped from production builds. */
 const published = ({ data }: { data: { draft: boolean } }) => !import.meta.env.PROD || !data.draft;
