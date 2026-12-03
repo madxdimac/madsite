@@ -25,9 +25,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 const year = new Date().getFullYear();
 
 const social = [
-  { href: site.linkedinUrl, label: 'LinkedIn', icon: 'tabler:brand-linkedin' },
-  { href: site.githubUrl, label: 'GitHub', icon: 'tabler:brand-github' },
-  { href: site.itchUrl, label: 'itch.io', icon: 'tabler:device-gamepad-2' },
+  { href: site.links.linkedin, label: 'LinkedIn', icon: 'tabler:brand-linkedin' },
+  { href: site.links.github, label: 'GitHub', icon: 'tabler:brand-github' },
+  { href: site.links.itch, label: 'itch.io', icon: 'tabler:device-gamepad-2' },
 ].filter((s) => s.href);
 ---
 <!doctype html>

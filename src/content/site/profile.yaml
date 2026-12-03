@@ -1,27 +1,35 @@
 name: Madison
 initials: mjd
-role: data scientist
-headline: Data Scientist | Engineer
-taglineAccent: I turn data into decisions
-tagline: and ideas into games.
-location: usa | remote
-summary: >-
-  Data Scientist with a focus on building predictive models and generating
-  custom audiences using cloud platforms such as IBM Cloud Pak for Data, Google
-  Cloud Platform, and Databricks on Microsoft Azure
-stack: python. spark. sql. databricks. claude.
-openTo:
-  - Tinkering.
-linkedinUrl: https://www.linkedin.com/in/madxdimac/
-githubUrl: https://github.com/madxdimac
-resumePath: >-
-  https://raw.githubusercontent.com/madxdimac/resume/master/madison_dimaculangan_resume.pdf
-skills:
-  - name: supervised learning
-    level: 0.85
-  - name: unsupervised learning
-    level: 0.8
-  - name: marketing mix modeling
-    level: 0.8
-  - name: survival analysis
-    level: 0.75
+home:
+  eyebrow: data · games · dice
+  taglineAccent: Data scientist
+  tagline: and gamer.
+  summary: >-
+    Data Scientist with a focus on building predictive models and generating
+    custom audiences using cloud platforms such as IBM Cloud Pak for Data, Google
+    Cloud Platform, and Databricks on Microsoft Azure
+pro:
+  headline: Data Scientist | Engineer
+  summary: >-
+    Data Scientist with a focus on building predictive models and generating
+    custom audiences using cloud platforms such as IBM Cloud Pak for Data, Google
+    Cloud Platform, and Databricks on Microsoft Azure
+  role: data scientist
+  location: usa | remote
+  stack: python. spark. sql. databricks. claude.
+  openTo:
+    - Tinkering.
+  skills:
+    - name: supervised learning
+      level: 0.85
+    - name: unsupervised learning
+      level: 0.8
+    - name: marketing mix modeling
+      level: 0.8
+    - name: survival analysis
+      level: 0.75
+links:
+  resume: >-
+    https://raw.githubusercontent.com/madxdimac/resume/master/madison_dimaculangan_resume.pdf
+  linkedin: https://www.linkedin.com/in/madxdimac/
+  github: https://github.com/madxdimac

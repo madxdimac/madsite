@@ -38,12 +38,12 @@ also add `public/CNAME`.
 | `src/themes/minimal/` | Minimal theme: layout, page header, styles |
 | `src/components/` | Theme-agnostic components: `Icon`, and the MDX blocks `Figure`, `Video`, `Callout` |
 | `src/styles/` | `tokens.css` (Dracula variables), `base.css`, `prose.css` (article text and MDX blocks) |
-| `src/content/` | Articles, posts, games (MDX) and `site/profile.yaml` (your name, home tagline, links, skills) |
+| `src/content/` | Articles, posts, games (MDX) and `site/profile.yaml` (name, then `home`, `pro` and `links` groups, one per section of the Keystatic Profile form) |
 | `src/content.config.ts` | Content schemas |
 | `src/assets/images/` | Images used by content (optimized at build) |
 | `src/lib/` | Content helpers (drafts, sorting, reading time), tags, URLs, RSS |
 | `src/site.config.ts` | Site description and nav |
-| `public/` | Static files: favicon, `resume.pdf` (placeholder; unused while `resumePath` points to a URL) |
+| `public/` | Static files: favicon, `resume.pdf` (placeholder; unused while `links.resume` points to a URL) |
 
 ## Writing and publishing
 

@@ -189,34 +189,52 @@ export default config({
       label: 'Profile',
       path: 'src/content/site/profile',
       format: { data: 'yaml' },
+      // Grouped by where each field appears; src/content.config.ts mirrors this shape.
       schema: {
-        name: fields.text({ label: 'Name' }),
-        initials: fields.text({ label: 'Initials', description: 'Up to 3 letters, shown in the logo' }),
-        role: fields.text({ label: 'Role' }),
-        headline: fields.text({ label: 'Headline', description: 'Big heading on the Professional page' }),
-        taglineAccent: fields.text({
-          label: 'Home tagline (highlighted part)',
-          description: "Shown in purple after \"Hi, I'm <name>.\" on the home page, e.g. I turn data into decisions",
-        }),
-        tagline: fields.text({
-          label: 'Home tagline (rest)',
-          description: 'Plain text after the highlighted part, e.g. and ideas into games.',
-        }),
-        location: fields.text({ label: 'Location' }),
-        summary: fields.text({ label: 'Summary', multiline: true }),
-        stack: fields.text({ label: 'Stack', description: 'e.g. Python · SQL · dbt' }),
-        openTo: fields.array(fields.text({ label: 'Item' }), { label: 'Open to', itemLabel: (p) => p.value }),
-        linkedinUrl: fields.url({ label: 'LinkedIn URL' }),
-        githubUrl: fields.url({ label: 'GitHub URL' }),
-        itchUrl: fields.url({ label: 'itch.io URL' }),
-        email: fields.text({ label: 'Email', description: 'Leave empty to hide the Email button' }),
-        resumePath: fields.text({ label: 'Résumé path', defaultValue: '/resume.pdf', description: 'A file in public/' }),
-        skills: fields.array(
-          fields.object({
-            name: fields.text({ label: 'Skill' }),
-            level: fields.number({ label: 'Level (0–1)', step: 0.05, validation: { min: 0, max: 1 } }),
-          }),
-          { label: 'Skills', itemLabel: (p) => `${p.fields.name.value} · ${p.fields.level.value ?? ''}` },
+        name: fields.text({ label: 'Name', description: 'Used everywhere: logo, footer, home heading, article bylines' }),
+        initials: fields.text({ label: 'Initials', description: 'Up to 3 letters, shown in the logo and the Professional page avatar' }),
+
+        home: fields.object(
+          {
+            eyebrow: fields.text({ label: 'Eyebrow', description: 'Small label above the heading, e.g. data · games · dice. Leave empty to hide.' }),
+            taglineAccent: fields.text({
+              label: 'Tagline (highlighted part)',
+              description: "Shown in purple on the line after \"Hi, I'm <name>.\", e.g. I turn data into decisions",
+            }),
+            tagline: fields.text({ label: 'Tagline (rest)', description: 'Plain text after the highlighted part, e.g. and ideas into games.' }),
+            summary: fields.text({ label: 'Summary', description: 'Paragraph under the heading', multiline: true }),
+          },
+          { label: 'Home page', description: 'The big intro at the top of the home page' },
+        ),
+
+        pro: fields.object(
+          {
+            headline: fields.text({ label: 'Headline', description: 'Big heading, e.g. Data Scientist | Engineer' }),
+            summary: fields.text({ label: 'Summary', description: 'Paragraph under the headline; also the page description in search results and link previews', multiline: true }),
+            role: fields.text({ label: 'Role', description: 'Side panel' }),
+            location: fields.text({ label: 'Location', description: 'Side panel ("based")' }),
+            stack: fields.text({ label: 'Stack', description: 'Side panel, e.g. Python · SQL · dbt' }),
+            openTo: fields.array(fields.text({ label: 'Item' }), { label: 'Open to', description: 'Side panel chips', itemLabel: (p) => p.value }),
+            skills: fields.array(
+              fields.object({
+                name: fields.text({ label: 'Skill' }),
+                level: fields.number({ label: 'Level (0–1)', step: 0.05, validation: { min: 0, max: 1 } }),
+              }),
+              { label: 'Skills', description: 'Side panel bars', itemLabel: (p) => `${p.fields.name.value} · ${p.fields.level.value ?? ''}` },
+            ),
+          },
+          { label: 'Professional page', description: 'The header and side panel at the top of /pro' },
+        ),
+
+        links: fields.object(
+          {
+            resume: fields.text({ label: 'Résumé', defaultValue: '/resume.pdf', description: 'A file in public/ (e.g. /resume.pdf) or a full URL' }),
+            linkedin: fields.url({ label: 'LinkedIn URL' }),
+            github: fields.url({ label: 'GitHub URL' }),
+            itch: fields.url({ label: 'itch.io URL', description: 'Footer only' }),
+            email: fields.text({ label: 'Email', description: 'Professional page button. Leave empty to hide.' }),
+          },
+          { label: 'Links', description: 'Buttons on the home and Professional pages, and icons in the footer. Leave a link empty to hide it.' },
         ),
       },
     }),

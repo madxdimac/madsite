@@ -136,12 +136,17 @@ games: {
 }
 
 // site (singleton, e.g. src/content/site/profile.yaml)
-profile: { name, initials, role, headline, taglineAccent?, tagline?, location?, summary,
-           stack?, openTo: string[], linkedinUrl?, githubUrl?, itchUrl?, email?, resumePath,
-           skills: {name, level}[] }
-// Optional links that are left out hide their buttons.
-// taglineAccent (purple) + tagline (plain) follow "Hi, I'm <name>." in the home hero.
-// resumePath is a file in public/ (e.g. /resume.pdf) or a full URL.
+// Grouped by the page each field appears on; Keystatic shows one form section per group.
+profile: {
+  name, initials,                                   // everywhere: logo, footer, bylines, feeds
+  home:  { eyebrow?, taglineAccent?, tagline?, summary? },   // home hero
+  pro:   { headline, summary?, role?, location?, stack?,     // /pro header and side panel
+           openTo: string[], skills: {name, level}[] },
+  links: { resume, linkedin?, github?, itch?, email? },      // buttons and footer
+}
+// Optional fields left empty are hidden.
+// home.taglineAccent (purple) + home.tagline (plain) follow "Hi, I'm <name>." in the home hero.
+// pro.summary is also /pro's meta description. links.resume is a file in public/ (default /resume.pdf) or a full URL.
 ```
 
 Drafts (`draft: true`) are excluded from production builds and RSS feeds but are visible in dev.
@@ -216,7 +221,7 @@ Start from `mockups/tokens.css`. Required custom properties:
 - A sticky, translucent top bar: a logo mark (initials in a purple rounded square), icon-plus-label nav (Professional / Personal / Games), and search and RSS icon buttons.
 - **Type:** Inter for headings and body (display 56px, −0.035em tracking, weight 700). JetBrains Mono only for *data-like* things: dates, tags, counts, eyebrow labels (`── DATA · GAMES · DICE`), captions and code.
 - **Home:**
-  - The hero has a faded dot-grid background, a headline with a purple accent phrase (both parts editable in the profile: `taglineAccent`, `tagline`), a lede, and CTA buttons (primary = purple fill).
+  - The hero has a faded dot-grid background, a headline with a purple accent phrase (eyebrow, both tagline parts and the lede are editable in the profile's `home` group), a lede, and CTA buttons (primary = purple fill).
   - A stats panel sits on the right: counts per section, computed at build time, and a 12-month posts-per-month sparkline.
   - Then three section tiles with tinted icon squares, and a "Latest" list with date, title and description in rows, plus a tag chip.
 - **Professional:**

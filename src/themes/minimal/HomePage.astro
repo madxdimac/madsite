@@ -14,20 +14,21 @@ interface Props {
   tiles: { section: 'pro' | 'personal' | 'games'; href: string; icon: string; title: string; text: string; idx: string }[];
 }
 const { profile, counts, perMonth, latest, tiles } = Astro.props;
+const { eyebrow, taglineAccent, tagline, summary } = profile.home;
 ---
 <BaseLayout section="home">
   <div class="hero">
     <div class="wrap hero-grid">
       <div>
-        <p class="eyebrow">data · games · dice</p>
+        {eyebrow && <p class="eyebrow">{eyebrow}</p>}
         <h1 class="display">
-          Hi, I'm {profile.name}.{(profile.taglineAccent || profile.tagline) && <br />}{profile.taglineAccent && <span class="acc">{profile.taglineAccent}</span>}{profile.taglineAccent && profile.tagline && ' '}{profile.tagline}
+          Hi, I'm {profile.name}.{(taglineAccent || tagline) && <br />}{taglineAccent && <span class="acc">{taglineAccent}</span>}{taglineAccent && tagline && ' '}{tagline}
         </h1>
-        <p class="lede">{profile.summary}</p>
+        {summary && <p class="lede">{summary}</p>}
         <div class="cta">
           <a href={url('/pro/')} class="btn pri"><Icon name="tabler:briefcase" />Professional</a>
           <a href={url('/personal/')} class="btn"><Icon name="tabler:sparkles" />Personal</a>
-          <a href={url(profile.resumePath)} class="btn"><Icon name="tabler:file-download" />Résumé</a>
+          <a href={url(profile.links.resume)} class="btn"><Icon name="tabler:file-download" />Résumé</a>
         </div>
       </div>
       <section class="panel" aria-label="Site stats">

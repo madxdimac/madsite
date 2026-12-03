@@ -74,26 +74,44 @@ const games = defineCollection({
     }),
 });
 
-// Singleton: src/content/site/profile.yaml
+// Singleton: src/content/site/profile.yaml. Grouped by where each field appears,
+// matching the sections of the Profile form in keystatic.config.ts.
 const site = defineCollection({
   loader: glob({ pattern: '*.yaml', base: './src/content/site' }),
   schema: z.object({
+    // Everywhere: logo, footer, bylines, feeds
     name: z.string(),
     initials: z.string().max(3),
-    role: z.string(),
-    headline: z.string(),
-    taglineAccent: opt(z.string()),
-    tagline: opt(z.string()),
-    location: opt(z.string()),
-    summary: z.string(),
-    stack: opt(z.string()),
-    openTo: z.array(z.string()).default([]),
-    linkedinUrl: opt(z.url()),
-    githubUrl: opt(z.url()),
-    itchUrl: opt(z.url()),
-    email: opt(z.email()),
-    resumePath: z.string().default('/resume.pdf'),
-    skills: z.array(z.object({ name: z.string(), level: z.number().min(0).max(1) })).default([]),
+    // Home page hero
+    home: z
+      .object({
+        eyebrow: opt(z.string()),
+        taglineAccent: opt(z.string()),
+        tagline: opt(z.string()),
+        summary: opt(z.string()),
+      })
+      .prefault({}),
+    // Professional page header and side panel
+    pro: z
+      .object({
+        headline: z.string(),
+        summary: opt(z.string()),
+        role: opt(z.string()),
+        location: opt(z.string()),
+        stack: opt(z.string()),
+        openTo: z.array(z.string()).default([]),
+        skills: z.array(z.object({ name: z.string(), level: z.number().min(0).max(1) })).default([]),
+      }),
+    // Buttons on home and /pro, and the footer
+    links: z
+      .object({
+        resume: z.preprocess((v) => (v === null || v === '' ? undefined : v), z.string().default('/resume.pdf')),
+        linkedin: opt(z.url()),
+        github: opt(z.url()),
+        itch: opt(z.url()),
+        email: opt(z.email()),
+      })
+      .prefault({}),
   }),
 });
 
