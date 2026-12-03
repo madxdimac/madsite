@@ -28,11 +28,10 @@ pro:
     - name: survival analysis
       level: 0.75
 personal:
-  description: D&D campaigns, one-shots and devlogs.
+  description: A collection of side projects and musings.
   eyebrow: personal
-  heading: Dice, devlogs and side quests.
-  lede: >-
-    Campaign recaps, DM notes, one-shots, and the messy middle of making games.
+  heading: side quests
+  lede: A collection of side projects, one-shots and random experiments.
   featuredBadge: out now
   downloadLabel: Download
   trailerLabel: Trailer
