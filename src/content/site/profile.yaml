@@ -1,19 +1,17 @@
 name: Madison
 initials: mjd
 home:
-  eyebrow: data · games · dice
+  eyebrow: data · dev · dnd
   taglineAccent: Data scientist
   tagline: and gamer.
   summary: >-
-    Data Scientist with a focus on building predictive models and generating
-    custom audiences using cloud platforms such as IBM Cloud Pak for Data, Google
-    Cloud Platform, and Databricks on Microsoft Azure
+    Welcome to madison-john. Hope you learn something or have fun. Maybe even
+    both!
 pro:
   headline: Data Scientist | Engineer
   summary: >-
-    Data Scientist with a focus on building predictive models and generating
-    custom audiences using cloud platforms such as IBM Cloud Pak for Data, Google
-    Cloud Platform, and Databricks on Microsoft Azure
+    Currently a data scientist in the marketing industry. Formerly a
+    post-silicon test engineer in the semiconductor industry. Always a nerd.
   role: data scientist
   location: usa | remote
   stack: python. spark. sql. databricks. claude.
