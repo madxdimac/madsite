@@ -194,6 +194,14 @@ export default config({
         initials: fields.text({ label: 'Initials', description: 'Up to 3 letters, shown in the logo' }),
         role: fields.text({ label: 'Role' }),
         headline: fields.text({ label: 'Headline', description: 'Big heading on the Professional page' }),
+        taglineAccent: fields.text({
+          label: 'Home tagline (highlighted part)',
+          description: "Shown in purple after \"Hi, I'm <name>.\" on the home page, e.g. I turn data into decisions",
+        }),
+        tagline: fields.text({
+          label: 'Home tagline (rest)',
+          description: 'Plain text after the highlighted part, e.g. and ideas into games.',
+        }),
         location: fields.text({ label: 'Location' }),
         summary: fields.text({ label: 'Summary', multiline: true }),
         stack: fields.text({ label: 'Stack', description: 'e.g. Python · SQL · dbt' }),

@@ -20,7 +20,9 @@ const { profile, counts, perMonth, latest, tiles } = Astro.props;
     <div class="wrap hero-grid">
       <div>
         <p class="eyebrow">data · games · dice</p>
-        <h1 class="display">Hi, I'm {profile.name}.<br /><span class="acc">I turn data into decisions</span> and ideas into games.</h1>
+        <h1 class="display">
+          Hi, I'm {profile.name}.{(profile.taglineAccent || profile.tagline) && <br />}{profile.taglineAccent && <span class="acc">{profile.taglineAccent}</span>}{profile.taglineAccent && profile.tagline && ' '}{profile.tagline}
+        </h1>
         <p class="lede">{profile.summary}</p>
         <div class="cta">
           <a href={url('/pro/')} class="btn pri"><Icon name="tabler:briefcase" />Professional</a>

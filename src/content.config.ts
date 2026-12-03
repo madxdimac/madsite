@@ -82,6 +82,8 @@ const site = defineCollection({
     initials: z.string().max(3),
     role: z.string(),
     headline: z.string(),
+    taglineAccent: opt(z.string()),
+    tagline: opt(z.string()),
     location: opt(z.string()),
     summary: z.string(),
     stack: opt(z.string()),
