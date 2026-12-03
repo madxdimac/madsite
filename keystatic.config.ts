@@ -197,11 +197,11 @@ export default config({
         home: fields.object(
           {
             eyebrow: fields.text({ label: 'Eyebrow', description: 'Small label above the heading, e.g. data · games · dice. Leave empty to hide.' }),
-            taglineAccent: fields.text({
-              label: 'Tagline (highlighted part)',
-              description: "Shown in purple on the line after \"Hi, I'm <name>.\", e.g. I turn data into decisions",
+            heading: fields.text({
+              label: 'Heading',
+              description: "The big heading. Each new line here starts a new line on the page; wrap words in *asterisks* to show them in purple. Empty shows \"Hi, I'm <name>.\"",
+              multiline: true,
             }),
-            tagline: fields.text({ label: 'Tagline (rest)', description: 'Plain text after the highlighted part, e.g. and ideas into games.' }),
             summary: fields.text({ label: 'Summary', description: 'Paragraph under the heading', multiline: true }),
           },
           { label: 'Home page', description: 'The big intro at the top of the home page' },
@@ -226,6 +226,32 @@ export default config({
           { label: 'Professional page', description: 'The header and side panel at the top of /pro' },
         ),
 
+        personal: fields.object(
+          {
+            description: fields.text({ label: 'Page description', description: 'Shown in search results and link previews', multiline: true }),
+            eyebrow: fields.text({ label: 'Eyebrow', description: 'Small label above the heading. Leave empty to hide.' }),
+            heading: fields.text({ label: 'Heading' }),
+            lede: fields.text({ label: 'Intro', description: 'Paragraph under the heading', multiline: true }),
+            featuredBadge: fields.text({ label: 'Featured game badge', description: 'Green chip on the featured game card, after the version, e.g. out now. Leave empty to show just the version.' }),
+            downloadLabel: fields.text({ label: 'Featured game: download button' }),
+            trailerLabel: fields.text({ label: 'Featured game: trailer button' }),
+            postsHeading: fields.text({ label: 'Posts heading', description: 'Heading above the list of posts' }),
+            emptyText: fields.text({ label: 'No posts message', description: 'Shown when there are no posts yet' }),
+          },
+          { label: 'Personal page', description: 'Text on /personal. Posts come from the Posts collection; the featured game is the newest game.' },
+        ),
+
+        games: fields.object(
+          {
+            description: fields.text({ label: 'Page description', description: 'Shown in search results and link previews', multiline: true }),
+            eyebrow: fields.text({ label: 'Eyebrow', description: 'Small label above the heading. Leave empty to hide.' }),
+            heading: fields.text({ label: 'Heading' }),
+            lede: fields.text({ label: 'Intro', description: 'Paragraph under the heading', multiline: true }),
+            emptyText: fields.text({ label: 'No games message', description: 'Shown when there are no games yet' }),
+          },
+          { label: 'Games page', description: 'Text on the /games list. Each game card and game page comes from its entry in the Games collection.' },
+        ),
+
         links: fields.object(
           {
             resume: fields.text({ label: 'Résumé', defaultValue: '/resume.pdf', description: 'A file in public/ (e.g. /resume.pdf) or a full URL' }),
@@ -234,7 +260,7 @@ export default config({
             itch: fields.url({ label: 'itch.io URL', description: 'Footer only' }),
             email: fields.text({ label: 'Email', description: 'Professional page button. Leave empty to hide.' }),
           },
-          { label: 'Links', description: 'Buttons on the home and Professional pages, and icons in the footer. Leave a link empty to hide it.' },
+          { label: 'Links', description: 'Buttons on the Professional page and icons in the footer. Leave a link empty to hide it.' },
         ),
       },
     }),

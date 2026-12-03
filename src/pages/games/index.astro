@@ -1,7 +1,7 @@
 ---
 import { GamesPage } from '../../theme';
-import { getGames } from '../../lib/content';
+import { getGames, getProfile } from '../../lib/content';
 
-const games = await getGames();
+const [profile, games] = await Promise.all([getProfile(), getGames()]);
 ---
-<GamesPage games={games} />
+<GamesPage text={profile.games} games={games} />

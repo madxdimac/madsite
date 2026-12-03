@@ -4,6 +4,7 @@ import ArticleList from './ArticleList.astro';
 import Sparkline from './Sparkline.astro';
 import Icon from '../../components/Icon.astro';
 import { url } from '../../lib/url';
+import { parseHeading } from '../../lib/heading';
 import type { ListItem, Profile } from '../../lib/content';
 
 interface Props {
@@ -14,7 +15,8 @@ interface Props {
   tiles: { section: 'pro' | 'personal' | 'games'; href: string; icon: string; title: string; text: string; idx: string }[];
 }
 const { profile, counts, perMonth, latest, tiles } = Astro.props;
-const { eyebrow, taglineAccent, tagline, summary } = profile.home;
+const { eyebrow, heading, summary } = profile.home;
+const lines = parseHeading(heading ?? `Hi, I'm ${profile.name}.`);
 ---
 <BaseLayout section="home">
   <div class="hero">
@@ -22,14 +24,11 @@ const { eyebrow, taglineAccent, tagline, summary } = profile.home;
       <div>
         {eyebrow && <p class="eyebrow">{eyebrow}</p>}
         <h1 class="display">
-          Hi, I'm {profile.name}.{(taglineAccent || tagline) && <br />}{taglineAccent && <span class="acc">{taglineAccent}</span>}{taglineAccent && tagline && ' '}{tagline}
+          {lines.map((line, i) => (
+            <>{i > 0 && <br />}{line.map((s) => (s.accent ? <span class="acc">{s.text}</span> : s.text))}</>
+          ))}
         </h1>
         {summary && <p class="lede">{summary}</p>}
-        <div class="cta">
-          <a href={url('/pro/')} class="btn pri"><Icon name="tabler:briefcase" />Professional</a>
-          <a href={url('/personal/')} class="btn"><Icon name="tabler:sparkles" />Personal</a>
-          <a href={url(profile.links.resume)} class="btn"><Icon name="tabler:file-download" />Résumé</a>
-        </div>
       </div>
       <section class="panel" aria-label="Site stats">
         <dl class="stats">

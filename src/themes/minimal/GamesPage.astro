@@ -1,21 +1,23 @@
 ---
 import { Image } from 'astro:assets';
 import BaseLayout from './BaseLayout.astro';
-import { gameHref, isoDate, type Game } from '../../lib/content';
+import { gameHref, isoDate, type Game, type Profile } from '../../lib/content';
 
 interface Props {
+  text: Profile['games'];
   games: Game[];
 }
-const { games } = Astro.props;
+const { text, games } = Astro.props;
 ---
-<BaseLayout title="Games" section="games" description="Games to play, with downloads and a feedback form.">
+<BaseLayout title="Games" section="games" description={text.description}>
   <div class="wrap page-head">
-    <p class="eyebrow">games</p>
-    <h1 class="display sm">Games.</h1>
-    <p class="lede">Play my games and tell me what broke.</p>
+    {text.eyebrow && <p class="eyebrow">{text.eyebrow}</p>}
+    <h1 class="display sm">{text.heading}</h1>
+    {text.lede && <p class="lede">{text.lede}</p>}
   </div>
   <section class="block">
     <div class="wrap">
+      {games.length === 0 && <p class="muted">{text.emptyText}</p>}
       <ul class="fcards" role="list">
         {games.map((g) => (
           <li>

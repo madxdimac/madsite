@@ -2,8 +2,9 @@ name: Madison
 initials: mjd
 home:
   eyebrow: data · dev · dnd
-  taglineAccent: Data scientist
-  tagline: and gamer.
+  heading: |-
+    Hi, I'm Madison.
+    *Data scientist* and gamer.
   summary: >-
     Welcome to madison-john. Hope you learn something or have fun. Maybe even
     both!
@@ -26,6 +27,23 @@ pro:
       level: 0.8
     - name: survival analysis
       level: 0.75
+personal:
+  description: D&D campaigns, one-shots and devlogs.
+  eyebrow: personal
+  heading: Dice, devlogs and side quests.
+  lede: >-
+    Campaign recaps, DM notes, one-shots, and the messy middle of making games.
+  featuredBadge: out now
+  downloadLabel: Download
+  trailerLabel: Trailer
+  postsHeading: Posts
+  emptyText: No posts yet.
+games:
+  description: Games to play, with downloads and a feedback form.
+  eyebrow: games
+  heading: Games.
+  lede: Play my games and tell me what broke.
+  emptyText: No games yet.
 links:
   resume: >-
     https://raw.githubusercontent.com/madxdimac/resume/master/madison_dimaculangan_resume.pdf

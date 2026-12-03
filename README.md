@@ -38,7 +38,7 @@ also add `public/CNAME`.
 | `src/themes/minimal/` | Minimal theme: layout, page header, styles |
 | `src/components/` | Theme-agnostic components: `Icon`, and the MDX blocks `Figure`, `Video`, `Callout` |
 | `src/styles/` | `tokens.css` (Dracula variables), `base.css`, `prose.css` (article text and MDX blocks) |
-| `src/content/` | Articles, posts, games (MDX) and `site/profile.yaml` (name, then `home`, `pro` and `links` groups, one per section of the Keystatic Profile form) |
+| `src/content/` | Articles, posts, games (MDX) and `site/profile.yaml` (name, then `home`, `pro`, `personal`, `games` and `links` groups, one per section of the Keystatic Profile form) |
 | `src/content.config.ts` | Content schemas |
 | `src/assets/images/` | Images used by content (optimized at build) |
 | `src/lib/` | Content helpers (drafts, sorting, reading time), tags, URLs, RSS |
@@ -55,6 +55,10 @@ also add `public/CNAME`.
 4. Check the page at http://localhost:4321/, then commit and push:
    `git add -A && git commit -m "New post" && git push`
 5. GitHub Actions builds and deploys; the change is live in about a minute.
+
+Page text that isn't an article, post or game (the home intro, the Professional, Personal and
+Games page headings and intros) is under **Profile**, in one section per page. In the home
+**Heading**, each new line starts a new line on the page and `*words in asterisks*` show in purple.
 
 The editor exists only on your machine; it is never part of the live site.
 The dev server runs without the `/madsite` base path because Keystatic doesn't

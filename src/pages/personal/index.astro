@@ -1,8 +1,8 @@
 ---
 import { PersonalPage } from '../../theme';
-import { getPosts, getGames, postItem } from '../../lib/content';
+import { getPosts, getGames, getProfile, postItem } from '../../lib/content';
 
-const [posts, games] = await Promise.all([getPosts(), getGames()]);
+const [profile, posts, games] = await Promise.all([getProfile(), getPosts(), getGames()]);
 const topics = [...new Set(posts.map((p) => p.data.topic))];
 ---
-<PersonalPage posts={posts.map(postItem)} topics={topics} featured={games[0]} />
+<PersonalPage text={profile.personal} posts={posts.map(postItem)} topics={topics} featured={games[0]} />

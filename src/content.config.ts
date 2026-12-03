@@ -8,6 +8,10 @@ import { z } from 'astro/zod';
 const opt = <T extends z.ZodType>(schema: T) =>
   z.preprocess((v) => (v === null || v === '' ? undefined : v), schema.optional());
 
+/** A text field that falls back to `fallback` when left blank, so clearing it can't break the build. */
+const withDefault = (fallback: string) =>
+  z.preprocess((v) => (v === null || v === '' ? undefined : v), z.string().default(fallback));
+
 const articles = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/articles' }),
   schema: ({ image }) =>
@@ -86,8 +90,9 @@ const site = defineCollection({
     home: z
       .object({
         eyebrow: opt(z.string()),
-        taglineAccent: opt(z.string()),
-        tagline: opt(z.string()),
+        // Line breaks are kept; *words* render in the accent colour (src/lib/heading.ts).
+        // Blank falls back to "Hi, I'm <name>." in the template.
+        heading: opt(z.string()),
         summary: opt(z.string()),
       })
       .prefault({}),
@@ -102,10 +107,34 @@ const site = defineCollection({
         openTo: z.array(z.string()).default([]),
         skills: z.array(z.object({ name: z.string(), level: z.number().min(0).max(1) })).default([]),
       }),
-    // Buttons on home and /pro, and the footer
+    // Personal page (/personal/)
+    personal: z
+      .object({
+        description: withDefault('D&D campaigns, one-shots and devlogs.'),
+        eyebrow: opt(z.string()),
+        heading: withDefault('Personal.'),
+        lede: opt(z.string()),
+        featuredBadge: opt(z.string()),
+        downloadLabel: withDefault('Download'),
+        trailerLabel: withDefault('Trailer'),
+        postsHeading: withDefault('Posts'),
+        emptyText: withDefault('No posts yet.'),
+      })
+      .prefault({}),
+    // Games list page (/games/); each game's own page comes from its entry
+    games: z
+      .object({
+        description: withDefault('Games to play, with downloads and a feedback form.'),
+        eyebrow: opt(z.string()),
+        heading: withDefault('Games.'),
+        lede: opt(z.string()),
+        emptyText: withDefault('No games yet.'),
+      })
+      .prefault({}),
+    // Buttons on /pro, and the footer
     links: z
       .object({
-        resume: z.preprocess((v) => (v === null || v === '' ? undefined : v), z.string().default('/resume.pdf')),
+        resume: withDefault('/resume.pdf'),
         linkedin: opt(z.url()),
         github: opt(z.url()),
         itch: opt(z.url()),
