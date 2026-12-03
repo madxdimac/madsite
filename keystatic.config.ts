@@ -1,5 +1,5 @@
 // Keystatic CMS (PLAN.md §5): local mode only, available in `npm run dev` at
-// /madsite/keystatic. It edits the files in src/content/; publish by committing
+// http://localhost:4321/keystatic. It edits the files in src/content/; publish by committing
 // and pushing. Field names here must match src/content.config.ts.
 import { config, collection, singleton, fields } from '@keystatic/core';
 import { block, wrapper } from '@keystatic/core/content-components';

@@ -136,9 +136,12 @@ games: {
 }
 
 // site (singleton, e.g. src/content/site/profile.yaml)
-profile: { name, initials, role, headline, location?, summary, stack?, openTo: string[],
-           linkedinUrl?, githubUrl?, itchUrl?, email?, resumePath, skills: {name, level}[] }
+profile: { name, initials, role, headline, taglineAccent?, tagline?, location?, summary,
+           stack?, openTo: string[], linkedinUrl?, githubUrl?, itchUrl?, email?, resumePath,
+           skills: {name, level}[] }
 // Optional links that are left out hide their buttons.
+// taglineAccent (purple) + tagline (plain) follow "Hi, I'm <name>." in the home hero.
+// resumePath is a file in public/ (e.g. /resume.pdf) or a full URL.
 ```
 
 Drafts (`draft: true`) are excluded from production builds and RSS feeds but are visible in dev.
@@ -213,7 +216,7 @@ Start from `mockups/tokens.css`. Required custom properties:
 - A sticky, translucent top bar: a logo mark (initials in a purple rounded square), icon-plus-label nav (Professional / Personal / Games), and search and RSS icon buttons.
 - **Type:** Inter for headings and body (display 56px, −0.035em tracking, weight 700). JetBrains Mono only for *data-like* things: dates, tags, counts, eyebrow labels (`── DATA · GAMES · DICE`), captions and code.
 - **Home:**
-  - The hero has a faded dot-grid background, a headline with a purple accent phrase, a lede, and CTA buttons (primary = purple fill).
+  - The hero has a faded dot-grid background, a headline with a purple accent phrase (both parts editable in the profile: `taglineAccent`, `tagline`), a lede, and CTA buttons (primary = purple fill).
   - A stats panel sits on the right: counts per section, computed at build time, and a 12-month posts-per-month sparkline.
   - Then three section tiles with tinted icon squares, and a "Latest" list with date, title and description in rows, plus a tag chip.
 - **Professional:**
@@ -323,6 +326,10 @@ Start from `mockups/tokens.css`. Required custom properties:
 
 ## 9. Build phases (stop for review after each)
 
+**Status (2026-12-02):** Phases 1–4 are built and deployed to https://madxdimac.github.io/madsite/.
+The owner is editing real content through Keystatic. Phase 5 is next; it needs a decision on
+share images (`satori` + `@resvg/resvg-js` for generated per-page images, or one static image).
+
 **Phase 1: Scaffold**
 - Prerequisites: Node.js LTS (22 or newer) and git. Initialize the git repo and create a **public** GitHub repo.
 - `npm create astro@latest` (minimal, TS strict). Add MDX, sitemap, and fontsource packages.
@@ -378,6 +385,6 @@ Start from `mockups/tokens.css`. Required custom properties:
 
 ## 12. Open questions for the owner
 1. Add Terminal and/or Notebook as extra themes later? If so, build-time or runtime switch?
-2. GitHub Pages URL: a project site (`<user>.github.io/<repo>/`, needs a `base` path) or a user site (`<user>.github.io`)? Custom domain now or later?
+2. ~~GitHub Pages URL~~ Answered: project site at `madxdimac.github.io/madsite/` (§11). Custom domain: maybe later.
 3. Game hosting: itch.io, GitHub Releases, or both?
-4. Real content to seed: name/handle for the ASCII art, summary, résumé PDF, LinkedIn URL, existing articles to migrate.
+4. Real content: name, headline, summary, skills, LinkedIn/GitHub links and résumé (hosted URL) are in the profile. Still to come: real articles, posts and game details; the sample entries are placeholders.
