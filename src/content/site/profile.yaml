@@ -1,22 +1,25 @@
-# Site owner profile (PLAN.md §4). Replace the placeholders with real details.
-# Leave a URL out to hide its button.
-name: Your Name
-initials: yn
-role: Data Scientist
-headline: Data Scientist at Company.
-location: City, ST
+name: Madison
+initials: mjd
+role: data scientist
+headline: Data Scientist | Engineer
+location: usa | remote
 summary: >-
-  Data scientist writing about forecasting, experimentation and ML in production.
-  Off the clock: indie game dev and running D&D campaigns.
-stack: Python · SQL · dbt · PyTorch
-openTo: [speaking, writing]
-# linkedinUrl: https://www.linkedin.com/in/your-handle/
-# githubUrl: https://github.com/your-handle
-# itchUrl: https://your-handle.itch.io
-# email: you@example.com
-resumePath: /resume.pdf
+  Data Scientist with a focus on building predictive models and generating
+  custom audiences using cloud platforms such as IBM Cloud Pak for Data, Google
+  Cloud Platform, and Databricks on Microsoft Azure
+stack: python. spark. sql. databricks. claude.
+openTo:
+  - Tinkering.
+linkedinUrl: https://www.linkedin.com/in/madxdimac/
+githubUrl: https://github.com/madxdimac
+resumePath: >-
+  https://raw.githubusercontent.com/madxdimac/resume/master/madison_dimaculangan_resume.pdf
 skills:
-  - { name: python, level: 0.95 }
-  - { name: sql, level: 0.9 }
-  - { name: forecasting, level: 0.8 }
-  - { name: mlops, level: 0.65 }
+  - name: supervised learning
+    level: 0.85
+  - name: unsupervised learning
+    level: 0.8
+  - name: marketing mix modeling
+    level: 0.8
+  - name: survival analysis
+    level: 0.75
